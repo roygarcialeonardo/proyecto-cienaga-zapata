@@ -1,0 +1,651 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Outfit:wght@300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<style>
+:root{
+  --bg:#041613; --bg2:#071f1a; --card:#0a2721; --card2:#0d332a;
+  --line:rgba(150,255,210,.14); --line2:rgba(150,255,210,.22);
+  --ink:#eef7ef; --mut:#a9c6b8; --dim:#7fa294;
+  --em:#34d399; --em2:#a7f3d0; --aq:#22d3ee; --sand:#f3e6c3; --coral:#ff8a5c; --gold:#fbbf24;
+  --rad:20px; --shadow:0 20px 60px rgba(0,0,0,.45);
+  --font-d:"Fraunces",Georgia,serif; --font-b:"Outfit",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);text-align:left;overflow-x:hidden}
+::selection{background:var(--em);color:#03211a}
+a{color:var(--em2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section.block{padding:84px 0 8px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--em);font-weight:700;margin-bottom:14px}
+.kicker::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--em),var(--aq));border-radius:2px}
+h1,h2{font-family:var(--font-d);line-height:1.02;margin:0}
+.h-xl{font-size:clamp(44px,7.5vw,96px);font-weight:800;letter-spacing:-.02em}
+.h-lg{font-size:clamp(30px,4.4vw,52px);font-weight:750}
+.sub{color:var(--mut);font-size:clamp(15px,2vw,19px);line-height:1.65;max-width:760px}
+.grad{background:linear-gradient(92deg,#d9fbe8 10%,#7cf5c4 40%,#67e8f9 75%,#fde68a 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ---------- progress + nav ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--em),var(--aq),var(--gold));z-index:200}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(14px);background:rgba(4,22,19,.72);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 30% 25%,#a7f3d0,#10b981 55%,#065f46);box-shadow:0 6px 22px rgba(16,185,129,.45)}
+.brand b{font-family:var(--font-d);font-size:17px;letter-spacing:.01em;display:block;line-height:1}
+.brand small{color:var(--mut);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 12px;border-radius:12px;transition:.2s}
+.links a:hover,.links a.act{color:#052e24;background:linear-gradient(180deg,#a7f3d0,#6ee7b7)}
+#menuBtn{display:none;margin-left:auto;background:none;border:1px solid var(--line2);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:18px}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:130px 0 0}
+.hero-bg{position:absolute;inset:0;background:url("src/img/hero-humedal.jpg") center/cover no-repeat;transform:scale(1.06);animation:slowzoom 26s ease-in-out infinite alternate}
+@keyframes slowzoom{to{transform:scale(1.16) translateY(-12px)}}
+.hero-veil{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(4,22,19,.55) 0%,rgba(4,22,19,.15) 34%,rgba(4,22,19,.55) 62%,var(--bg) 100%),
+  radial-gradient(900px 480px at 12% 78%,rgba(52,211,153,.28),transparent 60%),
+  radial-gradient(800px 460px at 88% 30%,rgba(34,211,238,.20),transparent 60%)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:2;width:100%}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 20px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:9px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(6,30,25,.6);backdrop-filter:blur(8px)}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:var(--em);box-shadow:0 0 12px var(--em);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
+.hero-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 34px}
+.hstat{background:rgba(7,31,26,.72);border:1px solid var(--line);border-radius:18px;padding:16px 18px;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:.25s}
+.hstat:hover{transform:translateY(-4px);border-color:var(--em)}
+.hstat::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--em),var(--aq))}
+.hstat b{font-family:var(--font-d);font-size:30px;display:block}
+.hstat span{color:var(--mut);font-size:12.5px;letter-spacing:.04em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 46px}
+.btn{border:0;cursor:pointer;text-decoration:none;font-weight:800;font-size:15px;padding:15px 26px;border-radius:16px;display:inline-flex;align-items:center;gap:10px;transition:.22s}
+.btn-p{background:linear-gradient(135deg,#6ee7b7,#10b981 60%,#0d9488);color:#03251c;box-shadow:0 12px 34px rgba(16,185,129,.4)}
+.btn-p:hover{transform:translateY(-2px) scale(1.02)}
+.btn-g{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line2)}
+.btn-g:hover{border-color:var(--em);background:rgba(52,211,153,.12)}
+.scroll-hint{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;letter-spacing:.3em;text-transform:uppercase;padding-bottom:26px}
+.mouse{width:24px;height:38px;border:2px solid var(--mut);border-radius:14px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--em);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(16,185,129,.12),rgba(34,211,238,.10));overflow:hidden;white-space:nowrap;padding:13px 0}
+.marquee span{display:inline-block;padding:0 26px;font-weight:700;letter-spacing:.24em;font-size:12.5px;color:var(--em2);text-transform:uppercase;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- generic cards/grids ---------- */
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--rad);padding:24px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--em);box-shadow:var(--shadow)}
+.card .ico{font-size:30px;display:block;margin-bottom:10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.card h3{margin:0 0 8px;font-family:var(--font-d);font-size:21px}
+.card p{margin:0;color:var(--mut);line-height:1.6;font-size:14.5px}
+.num{font-family:var(--font-d);font-size:44px;font-weight:800;background:linear-gradient(180deg,#fff,#7ef0c1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.count-sub{color:var(--mut);font-size:13px;margin-top:4px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--em),var(--aq));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#052e24;background:linear-gradient(180deg,#a7f3d0,#6ee7b7);padding:5px 11px;border-radius:999px;margin-bottom:10px}
+/* ---------- timeline ---------- */
+.tl{position:relative;margin-top:26px;padding-left:30px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--em),var(--aq),var(--gold))}
+.tl-item{position:relative;padding:0 0 26px 16px}
+.tl-item::before{content:"";position:absolute;left:-27px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--em);box-shadow:0 0 14px rgba(52,211,153,.8)}
+.tl-item .yr{font-weight:800;color:var(--gold);letter-spacing:.12em;font-size:13px}
+.tl-item h4{margin:4px 0 6px;font-family:var(--font-d);font-size:20px}
+.tl-item p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.65;max-width:720px}
+/* ---------- tabs DAFO ---------- */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.tab{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);font-weight:800;padding:12px 20px;border-radius:14px;cursor:pointer;font-size:14px;transition:.2s}
+.tab.on{color:#052e24;background:linear-gradient(180deg,#a7f3d0,#5eead4);border-color:transparent;box-shadow:0 8px 26px rgba(52,211,153,.35)}
+.dafo-panel{display:none;animation:fadeUp .45s ease}
+.dafo-panel.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+.dafo-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.dafo-item{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--ink);display:flex;gap:12px;transition:.2s}
+.dafo-item:hover{border-color:var(--em);background:rgba(52,211,153,.07);transform:translateX(4px)}
+.dafo-item b{color:var(--em);font-family:var(--font-d)}
+/* ---------- accordion líneas ---------- */
+.acc{border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+.acc-head{width:100%;background:none;border:0;color:var(--ink);display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer;text-align:left}
+.acc-head .n{font-family:var(--font-d);font-size:26px;font-weight:800;min-width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#03251c;background:linear-gradient(135deg,var(--c1,#6ee7b7),var(--c2,#22d3ee))}
+.acc-head h3{margin:0;font-family:var(--font-d);font-size:clamp(17px,2.4vw,22px);flex:1}
+.acc-head .plus{font-size:26px;color:var(--em);transition:.3s;font-weight:300}
+.acc.open .plus{transform:rotate(45deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.acc-body-in{padding:0 22px 24px 94px;color:var(--mut);font-size:14.5px;line-height:1.7}
+.acc-body-in h5{color:var(--em2);margin:16px 0 6px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pill{font-size:12.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04)}
+.meta3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.meta3 div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.meta3 b{color:var(--gold);display:block;font-size:11px;letter-spacing:.16em;margin-bottom:6px}
+/* ---------- tablas dinámicas ---------- */
+.toolbox{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.toolbox input[type=search]{flex:1;min-width:220px;background:#03120e;border:1px solid var(--line2);color:var(--ink);border-radius:12px;padding:13px 16px;font-size:14px;font-family:inherit}
+.toolbox input:focus{outline:2px solid var(--em)}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--mut);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.chip.on{background:linear-gradient(180deg,#a7f3d0,#6ee7b7);color:#052e24;border-color:transparent}
+.btn-xs{background:rgba(52,211,153,.12);border:1px solid var(--line2);color:var(--em2);border-radius:11px;padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.btn-xs:hover{background:rgba(52,211,153,.22)}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:rgba(3,18,14,.6)}
+table.dyn{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+table.dyn th{position:sticky;top:0;background:#0a2c23;color:var(--em2);text-align:left;padding:14px 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;user-select:none;white-space:nowrap;border-bottom:1px solid var(--line2)}
+table.dyn th:hover{color:#fff}
+table.dyn td{padding:13px 16px;border-bottom:1px solid rgba(150,255,210,.07);vertical-align:top;color:#dcebе4;color:#dcebe4}
+table.dyn tbody tr{transition:.18s;animation:fadeUp .4s ease}
+table.dyn tbody tr:hover{background:rgba(52,211,153,.08)}
+.est{display:inline-block;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.04em}
+.e-impl{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.4)}
+.e-form{background:rgba(251,191,36,.14);color:#fcd34d;border:1px solid rgba(251,191,36,.4)}
+.e-base{background:rgba(34,211,238,.14);color:#67e8f9;border:1px solid rgba(34,211,238,.4)}
+.tbl-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;color:var(--dim);font-size:13px;flex-wrap:wrap;gap:10px}
+/* ---------- charts ---------- */
+.chart-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:16px;margin-top:20px}
+.chart-grid>*{min-width:0}
+.chart-card{background:linear-gradient(180deg,#0b2b23,#071e19);border:1px solid var(--line);border-radius:20px;padding:22px;min-height:280px;min-width:0;overflow:hidden}
+.chart-card canvas{max-width:100%;width:100%!important}
+.chart-card h4{margin:0 0 4px;font-family:var(--font-d);font-size:19px}
+.chart-card p{margin:0 0 12px;color:var(--mut);font-size:13.5px}
+.chart-card canvas{max-height:340px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+/* ---------- gallery ---------- */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.gal img{width:100%;height:190px;object-fit:cover;display:block;transition:.4s}
+.gal figure:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#eafff3}
+/* ---------- roadmap ---------- */
+.road{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:20px}
+.step{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:16px 14px;position:relative;overflow:hidden}
+.step::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--em),var(--aq));transform:scaleX(var(--p,50%));transform-origin:left}
+.step b{font-family:var(--font-d);font-size:22px;color:var(--gold)}
+.step h6{margin:6px 0;font-size:13.5px}
+.step p{margin:0;font-size:12px;color:var(--mut);line-height:1.55}
+/* ---------- misc ---------- */
+.quote{border-left:4px solid var(--em);background:rgba(52,211,153,.07);border-radius:0 16px 16px 0;padding:20px 24px;margin-top:22px;font-family:var(--font-d);font-size:clamp(17px,2.4vw,23px);font-style:italic;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.img-frame{border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow);position:relative}
+.img-frame img{width:100%;height:100%;object-fit:cover;display:block;min-height:300px;max-height:460px}
+.img-frame figcaption{position:absolute;inset:auto 0 0 0;padding:30px 18px 14px;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;padding:46px 0 60px;color:var(--mut);font-size:13.5px}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:150;width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:rgba(6,30,25,.85);backdrop-filter:blur(8px);color:var(--em2);font-size:22px;cursor:pointer;display:none;box-shadow:var(--shadow)}
+#lightbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.9);display:none;place-items:center;padding:20px}
+#lightbox.on{display:grid}
+#lightbox img{max-width:min(1000px,94vw);max-height:86vh;border-radius:16px;border:1px solid var(--line2)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+.prog-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.prog{flex:1 1 150px;min-width:0;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:14px}
+.prog b{font-size:13px;color:var(--em2)}
+.chart-grid.flip{grid-template-columns:.9fr 1.25fr}
+@media(max-width:1150px){.chart-grid,.chart-grid.flip{grid-template-columns:1fr}}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr)}.road{grid-template-columns:repeat(3,1fr)}.hero-cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.acc-body-in{padding-left:22px}.meta3{grid-template-columns:1fr}.dafo-list{grid-template-columns:1fr}}
+@media(max-width:680px){.links{display:none;position:absolute;top:60px;right:12px;flex-direction:column;background:#06231c;border:1px solid var(--line2);border-radius:14px;padding:10px;min-width:220px}.links.open{display:flex}#menuBtn{display:block}.g4,.g3,.g2{grid-template-columns:1fr}.road{grid-template-columns:1fr 1fr}.h-xl{font-size:46px}}
+</style>
+
+<div id="progress"></div>
+<nav class="top"><div class="nav-in">
+  <a class="brand" href="#inicio"><span class="brand-mark">🌿</span><span><b>Ciénaga de Zapata</b><small>Estrategia 2026 · 2030</small></span></a>
+  <div class="links" id="navLinks">
+    <a href="#territorio">Territorio</a><a href="#historia">Historia</a><a href="#biodiversidad">Biodiversidad</a>
+    <a href="#dafo">DAFO</a><a href="#lineas">Líneas</a><a href="#datos">Datos vivos</a><a href="#graficas">Gráficas</a><a href="#galeria">Galería</a>
+  </div>
+  <button id="menuBtn" aria-label="menú">☰</button>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-bg"></div><div class="hero-veil"></div><canvas id="stars"></canvas>
+  <div class="wrap hero-in">
+    <span class="kicker">Humedal · Reserva de Biosfera · Sitio Ramsar</span>
+    <h1 class="h-xl">La Ciénaga<br><span class="grad">de Zapata florece</span></h1>
+    <p class="sub">El mayor y mejor conservado humedal del Caribe insular. Portal informativo de la <b>Estrategia de Desarrollo Municipal 2026-2030</b>: 4 162 km² de manglar, memoria de Girón, cocodrilos, flamencos y un pueblo que construye prosperidad desde adentro.</p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span> UNESCO · Reserva de Biosfera 2001</span>
+      <span class="badge"><span class="dot"></span> Convención Ramsar</span>
+      <span class="badge"><span class="dot"></span> Área Importante para las Aves</span>
+      <span class="badge"><span class="dot"></span> Monumento Nacional · Playa Girón</span>
+    </div>
+    <div class="hero-cards">
+      <div class="hstat"><b><span class="count" data-to="4162.4" data-dec="1">0</span></b><span>KM² · EL MUNICIPIO MÁS EXTENSO DE CUBA</span></div>
+      <div class="hstat"><b><span class="count" data-to="579.51" data-dec="2">0</span></b><span>KM DE COSTAS CARIBEÑAS</span></div>
+      <div class="hstat"><b><span class="count" data-to="1000">0</span>+</b><span>ESPECIES DE PLANTAS AUTÓCTONAS</span></div>
+      <div class="hstat"><b><span class="count" data-to="50">0</span></b><span>ESPECIES DE REPTILES · COCODRILO CUBANO</span></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-p" href="#datos">✨ Explorar datos vivos ↓</a>
+      <a class="btn btn-g" href="#lineas">Ver las 6 líneas estratégicas</a>
+    </div>
+    <div class="scroll-hint"><span class="mouse"></span> desplázate · la ciénaga respira</div>
+  </div>
+</header>
+
+<div class="marquee"><span>🐊 cocodrilo cubano · 🦩 flamencos del caribe · 🌊 bahía de cochinos · 🐟 manjuarí · 🌳 manglar eterno · 🍯 apicultura · 🦀 cangrejo blanco · 🐊 cocodrilo cubano · 🦩 flamencos del caribe · 🌊 bahía de cochinos · 🐟 manjuarí · 🌳 manglar eterno · 🍯 apicultura · 🦀 cangrejo blanco ·&nbsp;</span></div>
+
+<main class="wrap">
+
+<!-- TERRITORIO -->
+<section class="block reveal" id="territorio">
+  <span class="kicker">01 · Territorio</span>
+  <h2 class="h-lg">Un gigante verde al sur <span class="grad">de Matanzas</span></h2>
+  <p class="sub">Fundado en 1976, cabecera en <b>Playa Larga</b>. Representa el <b>3,8 % del país</b> y el <b>35,3 % de Matanzas</b>. Limita con Unión de Reyes, Jagüey Grande y Calimete al norte; el Mar Caribe al sur; Mayabeque al este y Cienfuegos al oeste.</p>
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card"><span class="ico">🗺️</span><div class="num"><span class="count" data-to="4162" data-dec="0">0</span></div><div class="count-sub">km² totales · 85 km² de cayos + 4 077 de tierra firme</div><div class="bar"><i data-w="100"></i></div></div>
+    <div class="card"><span class="ico">🌊</span><div class="num"><span class="count" data-to="579" data-dec="0">0</span> km</div><div class="count-sub">Ensenada de la Broa · Golfo de Cazones · Bahía de Cochinos · Cayo Piedras</div><div class="bar"><i data-w="82"></i></div></div>
+    <div class="card"><span class="ico">🏛️</span><div class="num"><span class="count" data-to="32">0</span></div><div class="count-sub">delegados · 3 Consejos Populares · 12 asentamientos rurales + 4 urbanos</div><div class="bar"><i data-w="64"></i></div></div>
+    <div class="card"><span class="ico">💧</span><div class="num">Río Hatiguanico</div><div class="count-sub">+ Laguna del Tesoro · Cuenca hidrográfica de interés nacional</div><div class="bar"><i data-w="90"></i></div></div>
+  </div>
+  <div class="tabs" id="cpTabs">
+    <button class="tab on" data-cp="0">📍 Playa Larga · cabecera</button>
+    <button class="tab" data-cp="1">⚓ Playa Girón</button>
+    <button class="tab" data-cp="2">🌾 Cayo Ramona</button>
+  </div>
+  <div class="card" id="cpPanel" style="min-height:150px"></div>
+</section>
+
+<!-- HISTORIA -->
+<section class="block reveal" id="historia">
+  <span class="kicker">02 · Historia y patrimonio</span>
+  <h2 class="h-lg">De la piratería a <span class="grad">la victoria de Girón</span></h2>
+  <div class="two" style="margin-top:18px">
+    <div>
+      <div class="tl" id="timeline"></div>
+    </div>
+    <div>
+      <figure class="img-frame"><img src="src/img/playa-giron.jpg" alt="Playa Girón"><figcaption>🏖️ Bahía de Cochinos — Caleta Buena, Caleta Rosario y Playa Girón: memoria viva y Monumento Nacional.</figcaption></figure>
+      <div class="quote">“La visita de Fidel a los carboneros en la Nochebuena de 1959 constituye un hito que aún se conmemora cada año.”</div>
+    </div>
+  </div>
+</section>
+
+<!-- BIODIVERSIDAD -->
+<section class="block reveal" id="biodiversidad">
+  <span class="kicker">03 · Biodiversidad</span>
+  <h2 class="h-lg">El reservorio vivo <span class="grad">del Caribe</span></h2>
+  <p class="sub">Unas <b>1 000 especies de plantas</b> en 110 familias (15 raras o en peligro), todas las familias de anfibios del país, el <b>cocodrilo cubano</b>, el <b>manatí antillano</b> y las mayores poblaciones de <b>manjuarí</b>.</p>
+  <div class="two" style="margin-top:20px">
+    <figure class="img-frame"><img src="src/img/cocodrilo.jpg" alt="Cocodrilo cubano"><figcaption>🐊 <i>Crocodylus rhombifer</i> — joya endémica del humedal.</figcaption></figure>
+    <figure class="img-frame"><img src="src/img/flamencos.jpg" alt="Flamencos"><figcaption>🦩 La región más importante de Cuba para aves endémicas y amenazadas.</figcaption></figure>
+  </div>
+  <div class="grid g4" style="margin-top:16px" id="bioGrid"></div>
+  <div class="card" style="margin-top:16px"><span class="tag">Área Protegida de Recursos Manejados · Península de Zapata</span>
+    <h3>Cinco núcleos bajo protección oficial</h3>
+    <div class="pill-row" id="nucleos"></div>
+    <p>Todo el territorio es APRM + Cuenca Hidrográfica de interés nacional · Lista Indicativa a Patrimonio Mundial Natural.</p>
+  </div>
+</section>
+
+<!-- DAFO -->
+<section class="block reveal" id="dafo">
+  <span class="kicker">04 · Diagnóstico</span>
+  <h2 class="h-lg">Matriz <span class="grad">DAFO interactiva</span></h2>
+  <p class="sub">Toca cada letra: 12 debilidades · 6 amenazas · 9 fortalezas · 10 oportunidades. El diagnóstico que sostiene las 6 líneas 2026-2030.</p>
+  <div class="tabs" id="dafoTabs">
+    <button class="tab on" data-d="D">◈ D · Debilidades (12)</button>
+    <button class="tab" data-d="A">⚠ A · Amenazas (6)</button>
+    <button class="tab" data-d="F">💪 F · Fortalezas (9)</button>
+    <button class="tab" data-d="O">🌅 O · Oportunidades (10)</button>
+  </div>
+  <div id="dafoBody"></div>
+</section>
+
+<!-- LÍNEAS -->
+<section class="block reveal" id="lineas">
+  <span class="kicker">05 · Estrategia 2026-2030</span>
+  <h2 class="h-lg">Seis líneas para <span class="grad">concentrar el esfuerzo</span></h2>
+  <p class="sub">Misión: participación popular, capital humano especializado y uso sostenible del mejor humedal del Caribe para elevar la calidad de vida cenaguera. Toca cada línea para ver objetivos, metas y proyectos.</p>
+  <div id="accList" style="margin-top:20px"></div>
+  <div class="card" style="margin-top:14px"><span class="tag">9 programas transversales</span><div class="pill-row" id="progPills"></div></div>
+</section>
+
+<!-- DATOS VIVOS / TABLAS DINÁMICAS -->
+<section class="block reveal" id="datos">
+  <span class="kicker">06 · Datos vivos</span>
+  <h2 class="h-lg">Tablas dinámicas: <span class="grad">toca, filtra, ordena</span></h2>
+  <p class="sub">Toda la Estrategia en datos manipulables. <b>Escribe para buscar</b>, filtra por chips y <b>toca los encabezados para ordenar</b>. Exporta a CSV con un clic.</p>
+
+  <h3 style="font-family:var(--font-d);font-size:24px;margin:30px 0 0">📊 Tabla 1 · Metas por línea y plazo</h3>
+  <div class="toolbox">
+    <input type="search" id="q1" placeholder="🔎 Buscar meta… ej. “agua”, “turismo”, “80%”">
+    <button class="chip on" data-f1="all">Todas</button>
+    <button class="chip" data-f1="Corto (2026-2027)">Corto 26-27</button>
+    <button class="chip" data-f1="Mediano (2028-2029)">Mediano 28-29</button>
+    <button class="chip" data-f1="Largo (2030)">Largo 2030</button>
+    <button class="btn-xs" id="csv1">⬇ Exportar CSV</button>
+  </div>
+  <div class="tbl-wrap"><table class="dyn" id="tMetas">
+    <thead><tr><th data-k="0">Línea ⇅</th><th data-k="1">Plazo ⇅</th><th data-k="2">Meta ⇅</th></tr></thead><tbody></tbody>
+  </table></div>
+  <div class="tbl-foot"><span id="c1"></span><span>Toca un encabezado para ordenar ↑↓</span></div>
+
+  <h3 style="font-family:var(--font-d);font-size:24px;margin:34px 0 0">🚀 Tabla 2 · Cartera de proyectos locales</h3>
+  <div class="toolbox">
+    <input type="search" id="q2" placeholder="🔎 Buscar proyecto… ej. “Yatobá”, “biogás”, “turismo”">
+    <button class="chip on" data-f2="all">Todos</button>
+    <button class="chip" data-f2="implementacion">🟢 En implementación</button>
+    <button class="chip" data-f2="formulacion">🟡 En formulación</button>
+    <button class="btn-xs" id="csv2">⬇ Exportar CSV</button>
+  </div>
+  <div class="tbl-wrap"><table class="dyn" id="tProy">
+    <thead><tr><th data-k="0">Proyecto ⇅</th><th data-k="1">Línea ⇅</th><th data-k="2">Estado ⇅</th></tr></thead><tbody></tbody>
+  </table></div>
+  <div class="tbl-foot"><span id="c2"></span><span id="totProy"></span></div>
+</section>
+
+<!-- GRÁFICAS -->
+<section class="block reveal" id="graficas">
+  <span class="kicker">07 · Gráficas modernas</span>
+  <h2 class="h-lg">El pulso verdeazul <span class="grad">en gráficos vivos</span></h2>
+  <p class="sub">Autoevaluación comunitaria en 4 poblados (24 indicadores). El patrón es claro: <b>fortaleza ambiental y de pertenencia</b>, <b>nudo crítico en economía</b> (equidad, reparto, sostenibilidad financiera).</p>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h4>🛰️ Radar verdeazul por poblado</h4>
+      <p>Escala 1–5 · 8 indicadores síntesis. Activa y desactiva poblados.</p>
+      <div class="seg" id="radarSeg"></div>
+      <canvas id="chRadar"></canvas>
+    </div>
+    <div class="chart-card">
+      <h4>⚖️ DAFO en equilibrio</h4>
+      <p>Distribución de los 37 factores diagnosticados.</p>
+      <canvas id="chDafo"></canvas>
+      <div class="prog-row" style="margin-top:14px">
+        <div class="prog"><b>🌾 Soberanía alimentaria</b><div class="bar"><i data-w="20"></i></div><small style="color:var(--mut)">20% → 60% → 80% autoabastecimiento</small></div>
+        <div class="prog"><b>☀️ Energía renovable</b><div class="bar"><i data-w="50"></i></div><small style="color:var(--mut)">10 instalaciones → 30% → 50% matriz</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="chart-grid flip">
+    <div class="chart-card"><h4>📈 Metas 2026 → 2030</h4><p>Autoabastecimiento alimentario y generación renovable.</p><canvas id="chMetas"></canvas></div>
+    <div class="chart-card"><h4>🗓️ Ruta de mejora · 24 meses</h4><p>De la autoevaluación a la transformación.</p><canvas id="chRuta"></canvas></div>
+  </div>
+  <h3 style="font-family:var(--font-d);font-size:24px;margin:30px 0 0">Cronograma vivo</h3>
+  <div class="road" id="road"></div>
+</section>
+
+<!-- GOBERNANZA -->
+<section class="block reveal" id="gobernanza">
+  <span class="kicker">08 · Gobernanza</span>
+  <h2 class="h-lg">El pueblo <span class="grad">gobierna el humedal</span></h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><span class="ico">🗳️</span><h3>Ciclo de gestión</h3><p>Líneas → Políticas → Programas → Proyectos → Evaluación. Informes anuales cada diciembre al CAM y la AMPP, tablero de indicadores con línea base 2026 y actualización al cierre del mandato.</p></div>
+    <div class="card"><span class="ico">🤝</span><h3>Quiénes participan</h3><p>CAM y AMPP, 3 Consejos Populares, ECOCIENZAP, CSAM, turismo, pesca, agricultura, Filial Universitaria y organizaciones de masas en consulta permanente.</p></div>
+    <div class="card"><span class="ico">🌱</span><h3>Tarea Vida + Ordenamiento</h3><p>Zonas núcleo, amortiguamiento y transición. Prioridad a usos compatibles con la conservación y adaptación climática costera.</p></div>
+  </div>
+  <div class="quote">“La legitimación del proceso está en que la población lo reconozca y se lo apropie.” — EDM Ciénaga de Zapata 2026-2030 · Año del Centenario de Fidel</div>
+</section>
+
+<!-- GALERÍA -->
+<section class="block reveal" id="galeria">
+  <span class="kicker">09 · Galería</span>
+  <h2 class="h-lg">Postales de la <span class="grad">Ciénaga viva</span></h2>
+  <p class="sub">Naturaleza generada para este portal + láminas auténticas del documento oficial (12 figuras: portada, mapas, radares y cronograma).</p>
+  <div class="gal" id="galLive"></div>
+  <h3 style="font-family:var(--font-d);font-size:22px;margin:26px 0 0">📄 Láminas del documento oficial EDM 2026-2030</h3>
+  <div class="gal" id="galDoc"></div>
+</section>
+
+<section class="block reveal" id="firmas">
+  <div class="card" style="text-align:center;padding:36px">
+    <span class="tag">Disposiciones finales · Ciénaga de Zapata, agosto de 2026</span>
+    <h3 style="font-size:24px">Documento orientador 2026-2030 · conocimiento popular</h3>
+    <p>Revisión permanente, inclusiva y participativa · articulado con el PNDES 2030, la Ley 148/22 de Soberanía Alimentaria, la Tarea Vida y los Lineamientos del Partido.</p>
+    <div class="pill-row" style="justify-content:center">
+      <span class="pill">✍️ Lic. Oslay Días Pagés · Intendente CAM</span>
+      <span class="pill">✍️ Lic. Yuriet Estévez Gutiérrez · Presidente AMPP</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+  <div>🌿 <b style="color:var(--ink)">Ciénaga de Zapata 2026-2030</b> · Portal informativo construido con los datos de la Estrategia de Desarrollo Municipal (versión actualizada y ampliada).<br><small>Fuentes: EDM municipal · diagnosis DAFO · herramienta verdeazul en 4 poblados · Modelo de Ordenamiento Ambiental.</small></div>
+  <div style="display:flex;gap:10px"><a class="btn btn-g" style="padding:10px 18px;font-size:13px" href="#inicio">↑ Volver arriba</a></div>
+</div></footer>
+
+<button id="toTop" title="arriba">↑</button>
+<div id="lightbox"><img id="lbImg" src="" alt=""></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* menú móvil + progreso + nav activa */
+var menuBtn=$("#menuBtn"), navLinks=$("#navLinks");
+menuBtn.addEventListener("click",function(){navLinks.classList.toggle("open")});
+$$("#navLinks a").forEach(function(a){a.addEventListener("click",function(){navLinks.classList.remove("open")})});
+var prog=$("#progress");
+addEventListener("scroll",function(){
+  var h=document.documentElement, p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  prog.style.width=p+"%";
+  var tt=$("#toTop"); tt.style.display=h.scrollTop>700?"block":"none";
+  var ids=["territorio","historia","biodiversidad","dafo","lineas","datos","graficas","galeria"], cur="";
+  ids.forEach(function(id){var el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<160)cur=id});
+  $$("#navLinks a").forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+cur)});
+},{passive:true});
+$("#toTop").addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});
+
+/* reveal + contadores + barras */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");
+  $$(".count",e.target).forEach(animCount);
+  if(e.target.classList.contains("card")||e.target.tagName==="SECTION") $$(".count",document).forEach(function(){});
+  io.unobserve(e.target)}})},{threshold:.15});
+$$(".reveal").forEach(function(el){io.observe(el)});
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var b=$(".bar i",e.target)||(e.target.matches(".bar i")?e.target:null);}})},{threshold:.3});
+function animCount(el){
+  if(el._done)return; el._done=true;
+  var to=parseFloat(el.dataset.to||"0"), dec=parseInt(el.dataset.dec||"0",10), t0=performance.now(), D=1600;
+  (function f(t){var p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,3), v=(to*e).toFixed(dec);
+    el.textContent=Number(v).toLocaleString("es-CU",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    if(p<1)requestAnimationFrame(f)})(t0);
+}
+var ioC=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animCount(e.target);ioC.unobserve(e.target)}})},{threshold:.4});
+$$(".count").forEach(function(el){ioC.observe(el)});
+var ioB=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.width=(e.target.dataset.w||50)+"%";ioB.unobserve(e.target)}})},{threshold:.4});
+$$(".bar i").forEach(function(el){ioB.observe(el)});
+
+/* partículas cocuyos del humedal */
+(function(){
+  var cv=$("#stars"), ctx=cv.getContext("2d"), W,H,pts=[];
+  function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+    pts=Array.from({length:Math.min(90,W/12)},function(){return{x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.2+Math.random()*.7,o:Math.random()*Math.PI*2}});
+  } rs(); addEventListener("resize",rs);
+  (function loop(){ctx.clearRect(0,0,W,H);
+    pts.forEach(function(p){p.y-=p.s*.4;p.x+=Math.sin(p.o+=.02)*.3;if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
+      var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      g.addColorStop(0,"rgba(190,255,220,.9)");g.addColorStop(1,"rgba(52,211,153,0)");
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r*4,0,7);ctx.fill()});
+    requestAnimationFrame(loop)})();
+})();
+
+/* Consejos Populares */
+var CP=[
+ {n:"📍 Playa Larga · cabecera municipal",d:"Sede del gobierno municipal y puerta del turismo de naturaleza. Aquí laten la Laguna del Tesoro, Guamá y los servicios de sol y playa. Asentamientos urbanos y rurales articulados al Plan de Manejo del APRM.",t:["Playa Larga (cabecera)","Buenaventura","Pálpite","Santo Tomás","Soplillar","Hondones"]},
+ {n:"⚓ Playa Girón · memoria y mar",d:"Monumento Nacional y Museo de la victoria de 1961. Buceo, Caleta Buena y turismo histórico. Radar verdeazul: fortaleza ambiental y de gobernanza, reto en equidad económica.",t:["Playa Girón","Caletón","Cocodrilo","Viradero","Helechal","Bermeja"]},
+ {n:"🌾 Cayo Ramona · interior productivo",d:"Corazón agropecuario y forestal: fincas Yatobá, Morejón, Los Cocos y apicultura. Radar en forma de estrella: alto empoderamiento y redes, con margen en empleo y finanzas.",t:["Cayo Ramona","Guasasa","San Blas","El Rincón","La Ceiba","Guasa"]}
+];
+var cpPanel=$("#cpPanel");
+function renderCP(i){var c=CP[i];cpPanel.innerHTML="<h3 style='margin:0 0 8px;font-family:var(--font-d);font-size:22px'>"+c.n+"</h3><p style='color:var(--mut);font-size:14.5px;line-height:1.65'>"+c.d+"</p><div class='pill-row'>"+c.t.map(function(t){return "<span class='pill'>"+t+"</span>"}).join("")+"</div>"}
+renderCP(0);
+$$("#cpTabs .tab").forEach(function(b){b.addEventListener("click",function(){$$("#cpTabs .tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");renderCP(+b.dataset.cp)})});
+
+/* Historia */
+var HIST=[
+ ["🦜 Era originaria","Sitios arqueológicos en el litoral de Cochinos y Cayo de los Negros. Refugio cubano en cayos interiores durante la primera guerra de Independencia."],
+ ["🏴‍☠️ Piratería y caña · s. XVII-XIX","Caleta Buena, Rosario y Ávalos, guarida de corsarios. Seis ingenios al norte, esclavitud y cimarronaje: Loma de los Negros y Playa La Máquina, citada por Martí."],
+ ["🌅 Nochebuena de 1959","Fidel visita a los carboneros. Arranca la transformación: carretera Australia–Girón, Caletón, Buenaventura, Cayo Ramona, criadero de cocodrilos, Guamá y playas."],
+ ["⭐ Girón · 1961","Primera Gran Derrota del imperialismo yanqui en América Latina. Tarjas, Museo y Monumento Nacional graban a la Ciénaga en la historia universal."],
+ ["🐊 Revolución en la Ciénaga","Celia Sánchez y Núñez Jiménez planifican obras. Comunidades modernas, turismo y conservación nacen juntos."],
+ ["🌱 2026-2030 · Horizonte verdeazul","Estrategia actualizada: 6 líneas, 9 programas, soberanía alimentaria, energía renovable y turismo de naturaleza con la gente adentro."]
+];
+$("#timeline").innerHTML=HIST.map(function(h){return "<div class='tl-item'><span class='yr'>"+h[0]+"</span><h4>"+h[0].split(" ").slice(1).join(" ")+"</h4><p>"+h[1]+"</p></div>"}).join("");
+
+/* Biodiversidad */
+var BIO=[["🌿","1 000","especies de plantas autóctonas · 110 familias",100],["⚠️","15","raras o en peligro de extinción",72],["🦎","50","especies de reptiles · todas las familias de anfibios",86],["🐊","Nº1","cocodrilo cubano · manatí · manjuarí",95]];
+$("#bioGrid").innerHTML=BIO.map(function(b){return "<div class='card'><span class='ico'>"+b[0]+"</span><div class='num' style='font-size:36px'>"+b[1]+"</div><div class='count-sub'>"+b[2]+"</div><div class='bar'><i data-w='"+b[3]+"'></i></div></div>"}).join("");
+$$("#bioGrid .bar i").forEach(function(el){ioB.observe(el)});
+$("#nucleos").innerHTML=["🏞️ PN Ciénaga de Zapata","🕳️ Sistema Espeleolacustre","🦜 RVF Bermejas","🌊 RVF Canales del Hanábana","🐟 RVF Sábalos del Jiquí"].map(function(n){return "<span class='pill'>"+n+"</span>"}).join("");
+
+/* DAFO */
+var DAFO={
+ D:["Suelos de limitada vocación agrícola: bajos rendimientos y costos altos","Bajos niveles de riego y débil sistema de semillas","Desarrollo tecnológico insuficiente","Poca comercialización como destino turístico","Sin estructura empresarial fortalecida a nivel municipal","Transporte público insuficiente y movilidad poco sostenible","Indisciplina social y débil sentido de pertenencia en segmentos","Falta de articulación entre organismos","Viales en mal estado","Insuficiente acceso al agua potable","Pocas fuerzas calificadas propias","Especies exóticas invasoras que alteran ecosistemas"],
+ A:["Recrudecimiento del bloqueo imperialista","Factores climatológicos adversos","Crisis energética nacional e internacional","Mercado cambiario inoperante y trabas de bancarización","Uso insuficiente del financiamiento para el desarrollo","Mecanismos débiles para la eficiencia de la empresa estatal"],
+ F:["Reservorio excepcional de biodiversidad","Grandes bosques que capturan carbono","Reservas de agua: Hatiguanico y Laguna del Tesoro","Potencial de turismo de naturaleza, aventura, rural y sol-playa","Alojamiento y recreación en áreas de playa","ECOCIENZAP + CSAM + Filial Universitaria: capital humano excelente","Museo de Girón: memoria viva antiimperialista","Infraestructura eléctrica y telefónica","Infraestructura para formar capacidades"],
+ O:["Turismo de base con experiencias culturales auténticas","Turismo de naturaleza, rural y aventura regulado","Productores agroecológicos y permacultura a pequeña escala","Industrias culturales: artesanía y arte popular","Energías renovables y adaptación climática en fincas","Pesca sostenible y acuicultura de bajo impacto","Apicultura, silvicultura ligera y productos no maderables","Formación continua para el desarrollo local","Capital científico de reconocimiento nacional e internacional","Red articulada público-privada por el desarrollo sostenible"]
+};
+var dafoBody=$("#dafoBody");
+function renderDAFO(k){
+  var names={D:"Debilidades",A:"Amenazas",F:"Fortalezas",O:"Oportunidades"};
+  dafoBody.innerHTML="<div class='dafo-panel on'><div class='dafo-list'>"+DAFO[k].map(function(t,i){return "<div class='dafo-item'><b>"+String(i+1).padStart(2,"0")+"</b><span>"+t+"</span></div>"}).join("")+"</div><p style='color:var(--dim);font-size:13px;margin-top:12px'>"+DAFO[k].length+" factores · "+names[k]+" · fuente: EDM 2026-2030 §03</p></div>";
+}
+renderDAFO("D");
+$$("#dafoTabs .tab").forEach(function(b){b.addEventListener("click",function(){$$("#dafoTabs .tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");renderDAFO(b.dataset.d)})});
+
+/* Líneas estratégicas */
+var LINEAS=[
+ {c:["#a7f3d0","#34d399"],t:"Producción de Alimentos · soberanía alimentaria",o:"Garantizar soberanía alimentaria y seguridad nutricional con producción local sostenible.",l:["Agricultura familiar, urbana y rural","Cercanía 0 km y circuitos cortos","Suelos y agua sostenibles","Agroindustria local","Pesca sostenible y acuicultura","Semillas locales"],m:[["Corto (2026-2027)","+20% en patios y organopónicos · 5 mercados agroecológicos"],["Mediano (2028-2029)","60% de hortalizas, frutas y viandas con producción municipal"],["Largo (2030)","80% de autoabastecimiento en alimentos básicos"]],p:"Del Patio al Plato · Viva mi Barrio · Yatobá · La Cantera · Agro Vivo · Morejón · Los Cocos · Caminos al Vuelo · Caletón"},
+ {c:["#67e8f9","#0ea5e9"],t:"Conservación y uso sostenible de la Biodiversidad",o:"Manejo integrado del APRM con participación comunitaria frente a presiones y cambio climático.",l:["Zonificación ecológica","Restauración de áreas degradadas","Control de invasoras","Educación y participación","Monitoreo científico-comunitario","Corredores biológicos"],m:[["Corto (2026-2027)","Planes de manejo implementados en las áreas protegidas"],["Mediano (2028-2029)","200 ha restauradas"],["Largo (2030)","Estado estable de endémicas y migratorias · corredor sur"]],p:"Herederos · Onda Bio · Herencias Cenagueras · monitoreo comunitario"},
+ {c:["#fde68a","#f59e0b"],t:"Formación y gestión de capacidades locales",o:"Capital humano e innovación para gestionar el desarrollo sostenible con relevo generacional.",l:["Diagnóstico de capacidades","Capacitación continua municipal","Líderes y educadores","Innovación aplicada","Alianza con universidades","Gestión del conocimiento"],m:[["Corto (2026-2027)","Diagnóstico en 5 consejos · piloto de líderes"],["Mediano (2028-2029)","80% de actores clave capacitados · 3 aulas de innovación"],["Largo (2030)","Sistema autosostenible consolidado"]],p:"Herederos · Onda Bio · Rafael María de Mendive · Viva mi Barrio · Observatorio municipal"},
+ {c:["#fca5a5","#f97316"],t:"Energía Renovable · transición justa",o:"Soberanía energética y resiliencia climática con sol, viento y biomasa.",l:["Generación distribuida","Eficiencia en edificios públicos","Electromovilidad","Biogás agropecuario","Técnicos locales","Incentivos comunitarios"],m:[["Corto (2026-2027)","Solar en 10 instalaciones públicas"],["Mediano (2028-2029)","30% renovable · eficiencia en viviendas"],["Largo (2030)","50% renovable · transporte público eléctrico"]],p:"Movilidad Sostenible · electrificación rural · biogás · Del Patio al Plato"},
+ {c:["#c4b5fd","#8b5cf6"],t:"Exportaciones, cooperación e inversión extranjera",o:"Internacionalizar la Ciénaga: turismo de naturaleza como primer renglón exportable + bienes certificados.",l:["Turismo de naturaleza y rural primero","Actores estatales, privados y comunitarios","Compatibilidad con conservación","Articulación MINCEX-ProCuba","Formación en comercio exterior"],m:[["Corto (2026-2027)","Oferta diversificada · 3 productos certificados · cartera de inversión"],["Mediano (2028-2029)","Volumen y valor en alza · 2 proyectos formalizados"],["Largo (2030)","Generación sostenida de divisas integrada al modelo local"]],p:"Turismo de naturaleza · habanero, cangrejo y cobo · agroindustria y bosque"},
+ {c:["#f9a8d4","#ec4899"],t:"Bienestar y Hábitat sostenible",o:"Vivienda adecuada, servicios equitativos, entorno saludable y cohesión comunitaria.",l:["Mejoramiento de vivienda","Residuos: reciclaje y compostaje","Agua y saneamiento universal","Espacios públicos","Movilidad sostenible","Cohesión social"],m:[["Corto (2026-2027)","Casa Limpia en 5 comunidades · 50 viviendas críticas"],["Mediano (2028-2029)","90% agua y saneamiento · residuos en todo el municipio"],["Largo (2030)","80% de asentamientos con hábitat mejorado"]],p:"Casa Limpia · Movilidad Sostenible · Viva mi Barrio · Mendive"}
+];
+$("#accList").innerHTML=LINEAS.map(function(L,i){
+ return "<div class='acc"+(i===0?" open":"")+"'><button class='acc-head'><span class='n' style='--c1:"+L.c[0]+";--c2:"+L.c[1]+"'>0"+(i+1)+"</span><h3>"+L.t+"</h3><span class='plus'>+</span></button>"+
+ "<div class='acc-body'><div class='acc-body-in'><h5>🎯 Objetivo general</h5>"+L.o+"<h5>🧭 Lineamientos</h5><div class='pill-row'>"+L.l.map(function(x){return "<span class='pill'>"+x+"</span>"}).join("")+"</div><h5>📍 Metas</h5><div class='meta3'>"+L.m.map(function(m){return "<div><b>"+m[0]+"</b>"+m[1]+"</div>"}).join("")+"</div><h5>🧩 Programas y proyectos</h5>"+L.p+"</div></div></div>"}).join("");
+$$(".acc").forEach(function(a){
+  var b=$(".acc-body",a);
+  if(a.classList.contains("open"))b.style.maxHeight=b.scrollHeight+"px";
+  $(".acc-head",a).addEventListener("click",function(){
+    var open=a.classList.toggle("open");
+    $$(".acc").forEach(function(o){if(o!==a){o.classList.remove("open");$(".acc-body",o).style.maxHeight=null}});
+    b.style.maxHeight=open?b.scrollHeight+"px":null;
+  });
+});
+$("#progPills").innerHTML=["1 Educación Ambiental","2 Resp. Social Mendive","3 Desechos sólidos","4 Viva mi Barrio","5 Turismo Local Sostenible","6 Alimentos sanos","7 Energía renovable","8 Manejo APRM","9 Exportaciones e inversión"].map(function(p){return "<span class='pill'>"+p+"</span>"}).join("");
+
+/* ---- TABLAS DINÁMICAS ---- */
+var METAS=[
+ ["Alimentos","Corto (2026-2027)","+20% de producción en patios y organopónicos · 5 mercados agroecológicos"],
+ ["Alimentos","Mediano (2028-2029)","60% del consumo de hortalizas, frutas y viandas con producción municipal"],
+ ["Alimentos","Largo (2030)","80% de autoabastecimiento municipal de alimentos básicos"],
+ ["Biodiversidad","Corto (2026-2027)","Planes de manejo implementados en todas las áreas protegidas"],
+ ["Biodiversidad","Mediano (2028-2029)","200 ha de ecosistemas degradados restaurados"],
+ ["Biodiversidad","Largo (2030)","Estado estable de endémicas y migratorias · corredor biológico sur"],
+ ["Capacidades","Corto (2026-2027)","Diagnóstico en 5 consejos populares · piloto de formación de líderes"],
+ ["Capacidades","Mediano (2028-2029)","80% de actores clave capacitados · 3 aulas de innovación"],
+ ["Capacidades","Largo (2030)","Sistema de gestión de capacidades autosostenible"],
+ ["Energía","Corto (2026-2027)","Solar fotovoltaica en 10 instalaciones públicas"],
+ ["Energía","Mediano (2028-2029)","30% de generación renovable · eficiencia energética en viviendas"],
+ ["Energía","Largo (2030)","50% renovable · flota pública con componente eléctrico"],
+ ["Exportaciones","Corto (2026-2027)","Oferta de naturaleza diversificada · 3 productos certificados · cartera inicial"],
+ ["Exportaciones","Mediano (2028-2029)","Alza sostenida de exportaciones · 2 proyectos de inversión/cooperación"],
+ ["Exportaciones","Largo (2030)","Generación sostenida de divisas integrada al desarrollo local"],
+ ["Hábitat","Corto (2026-2027)","Casa Limpia en 5 comunidades · 50 viviendas críticas mejoradas"],
+ ["Hábitat","Mediano (2028-2029)","90% agua y saneamiento · gestión de residuos en todo el municipio"],
+ ["Hábitat","Largo (2030)","80% de asentamientos con hábitat mejorado · movilidad consolidada"]
+];
+var PROY=[
+ ["Del Patio al Plato","Alimentos","implementacion","En implementación"],
+ ["Viva mi Barrio","Alimentos · Hábitat","implementacion","En implementación"],
+ ["Finca Yatobá","Alimentos","implementacion","En implementación"],
+ ["Finca La Cantera","Alimentos","implementacion","En implementación"],
+ ["Agro Vivo","Alimentos","formulacion","En reformulación"],
+ ["Finca Morejón","Alimentos","formulacion","En formulación"],
+ ["Finca Los Cocos","Alimentos","formulacion","En formulación"],
+ ["Caminos al Vuelo","Alimentos","formulacion","En formulación"],
+ ["Suelos y manejo del agua","Alimentos","formulacion","En formulación"],
+ ["Puerto pesquero Caletón","Alimentos","formulacion","En formulación"],
+ ["Herederos (educación ambiental)","Biodiversidad · Capacidades","implementacion","En implementación"],
+ ["Onda Bio (comunicación)","Biodiversidad · Capacidades","implementacion","En implementación"],
+ ["Herencias Cenagueras","Biodiversidad · Turismo","formulacion","En formulación"],
+ ["Monitoreo comunitario de biodiversidad","Biodiversidad","formulacion","En formulación"],
+ ["Rafael María de Mendive","Capacidades","formulacion","En formulación"],
+ ["Observatorio municipal de desarrollo","Capacidades","formulacion","En formulación"],
+ ["Movilidad Sostenible","Energía · Hábitat","formulacion","En formulación"],
+ ["Electrificación rural renovable","Energía","formulacion","En formulación"],
+ ["Biogás en unidades agropecuarias","Energía","formulacion","En formulación"],
+ ["Casa Limpia (desechos sólidos)","Hábitat","implementacion","En implementación"],
+ ["Mejoramiento de vivienda y barrios","Hábitat","formulacion","En formulación"],
+ ["Gestión integral de residuos","Hábitat","formulacion","En formulación"],
+ ["Turismo Local Sostenible","Exportaciones · Turismo","implementacion","En implementación base"]
+];
+function dynTable(tid,qid,cid,fAttr,fVal){
+  var tb=$(tid+" tbody"), q=$(qid), rows, sortK=-1, asc=true;
+  function paint(){
+    var s=(q.value||"").toLowerCase();
+    rows=(tid==="#tMetas"?METAS:PROY).filter(function(r){
+      var okF=(fVal==="all")||(tid==="#tMetas"?r[1]===fVal:r[2]===fVal);
+      return okF&&(r.join(" ").toLowerCase().indexOf(s)>-1);
+    });
+    if(sortK>=0)rows.sort(function(a,b){return (a[sortK]>b[sortK]?1:-1)*(asc?1:-1)});
+    tb.innerHTML=rows.map(function(r){
+      if(tid==="#tMetas")return "<tr><td><b style='color:var(--em2)'>"+r[0]+"</b></td><td style='white-space:nowrap'>"+r[1]+"</td><td>"+r[2]+"</td></tr>";
+      var cls=r[2]==="implementacion"?"e-impl":(r[2]==="formulacion"?"e-form":"e-base");
+      return "<tr><td><b>"+r[0]+"</b></td><td style='color:var(--mut)'>"+r[1]+"</td><td><span class='est "+cls+"'>"+r[3]+"</span></td></tr>";
+    }).join("")||"<tr><td colspan='3' style='text-align:center;color:var(--mut);padding:26px'>😶 Sin resultados — prueba otra búsqueda</td></tr>";
+    $(cid).textContent=rows.length+" resultados";
+    if(tid==="#tProy")$("#totProy").textContent=PROY.filter(function(r){return r[2]==="implementacion"}).length+" en implementación · "+PROY.length+" totales";
+  }
+  q.addEventListener("input",paint);
+  $$("[data-"+fAttr+"]").forEach(function(ch){ch.addEventListener("click",function(){
+    $$("[data-"+fAttr+"]").forEach(function(x){x.classList.remove("on")});ch.classList.add("on");fVal=ch.dataset[fAttr];paint();
+  })});
+  $$(tid+" th").forEach(function(th){th.addEventListener("click",function(){
+    var k=+th.dataset.k; if(sortK===k)asc=!asc; else{sortK=k;asc=true}
+    $$(tid+" th").forEach(function(h){h.textContent=h.textContent.replace(/ [↑↓]/,"")});
+    th.textContent+=" "+(asc?"↑":"↓"); paint();
+  })});
+  paint();
+  return {csv:function(){
+    var data=tid==="#tMetas"?[["Linea","Plazo","Meta"]].concat(rows):[["Proyecto","Linea","Estado"]].concat(rows.map(function(r){return [r[0],r[1],r[3]]}));
+    var csv=data.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=tid==="#tMetas"?"metas-cienaga-2026-2030.csv":"proyectos-cienaga.csv";a.click();
+  }};
+}
+var T1=dynTable("#tMetas","#q1","#c1","f1","all");
+var T2=dynTable("#tProy","#q2","#c2","f2","all");
+$("#csv1").addEventListener("click",T1.csv); $("#csv2").addEventListener("click",T2.csv);
+
+/* ---- GRÁFICAS ---- */
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+if(window.Chart){
+Chart.defaults.color="#a9c6b8";Chart.defaults.font.family="Outfit";Chart.defaults.borderColor="rgba(150,255,210,.12)";
+var IND=["Agua","Biodiversidad","Resiliencia","Equidad","Sost. financiera","Empleo","Pertenencia","Codecisión"];
+var POB={
+ "Playa Girón":{c:"#34d399",v:[4.6,4.7,4.4,2.4,2.6,2.8,4.6,3.4]},
+ "La Ceiba":{c:"#22d3ee",v:[4.5,4.4,4.8,2.2,2.5,3.0,4.5,3.2]},
+ "Guasa":{c:"#fbbf24",v:[4.7,4.8,4.5,3.9,3.0,3.8,4.4,3.6]},
+ "Cayo Ramona":{c:"#f472b6",v:[4.6,4.7,4.3,3.0,2.7,2.9,4.8,3.3]}
+};
+var radarCfg={type:"radar",data:{labels:IND,datasets:Object.keys(POB).map(function(k){return{label:k,data:POB[k].v,borderColor:POB[k].c,backgroundColor:POB[k].c+"33",pointBackgroundColor:POB[k].c,borderWidth:2.5,pointRadius:3}})},options:{responsive:true,plugins:{legend:{position:"bottom",labels:{boxWidth:12,padding:16}}},scales:{r:{min:0,max:5,ticks:{stepSize:1,backdropColor:"transparent"},grid:{color:"rgba(150,255,210,.15)"},angleLines:{color:"rgba(150,255,210,.15)"},pointLabels:{font:{size:11}}}}}};
+var radar=new Chart($("#chRadar"),radarCfg);
+$("#radarSeg").innerHTML=Object.keys(POB).map(function(k,i){return "<button class='chip on' data-p='"+k+"'>"+k+"</button>"}).join("");
+$$("#radarSeg .chip").forEach(function(ch){ch.addEventListener("click",function(){
+  ch.classList.toggle("on");
+  radar.data.datasets.forEach(function(d){if(d.label===ch.dataset.p)d.hidden=!ch.classList.contains("on")});
+  radar.update();
+})});
+var dafoCfg={type:"doughnut",data:{labels:["Debilidades (12)","Amenazas (6)","Fortalezas (9)","Oportunidades (10)"],datasets:[{data:[12,6,9,10],backgroundColor:["#f87171","#fb923c","#34d399","#22d3ee"],borderColor:"#071e19",borderWidth:4,hoverOffset:10}]},options:{cutout:"62%",plugins:{legend:{position:"bottom"}}}};
+new Chart($("#chDafo"),dafoCfg);
+var metasCfg={type:"bar",data:{labels:["2026-27","2028-29","2030"],datasets:[{label:"Autoabastecimiento %",data:[20,60,80],backgroundColor:"#34d399",borderRadius:10},{label:"Energia renovable %",data:[8,30,50],backgroundColor:"#22d3ee",borderRadius:10}]},options:{plugins:{legend:{position:"bottom"}}}};
+new Chart($("#chMetas"),metasCfg);
+var rutaCfg={type:"bar",data:{labels:["Socializar","Priorizar","Planes","Pilotos","Re-medir","Documentar"],datasets:[{label:"Meses 1-24",data:[[0,3],[3,7],[6,12],[10,18],[18,22],[20,24]],backgroundColor:["#34d399","#22d3ee","#fbbf24","#f472b6","#a78bfa","#6ee7b7"],borderRadius:8}]},options:{indexAxis:"y",plugins:{legend:{display:false}}}};
+new Chart($("#chRuta"),rutaCfg);
+}else{$(".chart-card").forEach(function(c){c.insertAdjacentHTML("beforeend","<p>⚠️ Gráficas sin conexión — revisa tu internet para cargar Chart.js</p>")})}
+
+/* roadmap */
+var ROAD=[["01","Socializar","Talleres por poblado + síntesis municipal.", "15%"],["02","Priorizar","3-4 indicadores críticos por zona, metas 12/24 m.", "30%"],["03","Planes","Responsables, recursos y seguimiento en la EDM.", "45%"],["04","Pilotos","Fondo rotatorio + transparencia de beneficios.", "65%"],["05","Re-medir","Segunda autoevaluación radar a 18-24 meses.", "85%"],["06","Referente","Ciénaga, territorio verdeazul de referencia.", "100%"]];
+$("#road").innerHTML=ROAD.map(function(s){return "<div class='step' style='--p:"+s[3]+"'><b>"+s[0]+"</b><h6>"+s[1]+"</h6><p>"+s[2]+"</p></div>"}).join("");
+
+/* galerías + lightbox */
+var LIVE=[["src/img/hero-humedal.jpg","💧 Humedal al atardecer — manglar eterno"],["src/img/flamencos.jpg","🦩 Flamencos en la laguna somera"],["src/img/cocodrilo.jpg","🐊 Cocodrilo cubano, joya endémica"],["src/img/playa-giron.jpg","🏖️ Playa Girón, Caribe y memoria"]];
+$("#galLive").innerHTML=LIVE.map(function(g){return "<figure data-full='"+g[0]+"'><img loading='lazy' src='"+g[0]+"' alt='"+g[1]+"'><figcaption>"+g[1]+"</figcaption></figure>"}).join("");
+var DN=["Portada oficial EDM","Mapa de localización","La Revolución en la Ciénaga","Playa Girón","Biodiversidad","APRM y núcleos","Radar Playa Girón","Radar La Ceiba","Radar Guasa","Radar Cayo Ramona","Cronograma (1)","Cronograma (2)"];
+$("#galDoc").innerHTML=DN.map(function(n,i){return "<figure data-full='src/img/doc-"+i+".jpg'><img loading='lazy' src='src/img/doc-"+i+".jpg' alt='"+n+"'><figcaption>📄 "+n+"</figcaption></figure>"}).join("");
+var lb=$("#lightbox"), lbImg=$("#lbImg");
+document.addEventListener("click",function(e){var f=e.target.closest("figure[data-full]");if(f){lbImg.src=f.dataset.full;lb.classList.add("on")}});
+lb.addEventListener("click",function(){lb.classList.remove("on");lbImg.src=""});
+addEventListener("keydown",function(e){if(e.key==="Escape"){lb.classList.remove("on")}});
+})();
+</script>

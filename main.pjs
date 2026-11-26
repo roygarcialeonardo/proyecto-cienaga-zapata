@@ -1,0 +1,26 @@
+// Estrategia de Desarrollo Municipal — Ciénaga de Zapata 2026-2030
+// Sitio informativo. Todo el contenido visible vive en index.html.
+// Aquí solo metadatos + datos base reutilizables.
+
+$meta
+  title = Ciénaga de Zapata 2026-2030 · Estrategia de Desarrollo Municipal
+  shortTitle = Ciénaga de Zapata 2030
+  description = Portal informativo de la Estrategia de Desarrollo Municipal de la Ciénaga de Zapata 2026-2030: humedal, biodiversidad, historia de Playa Girón, 6 líneas estratégicas, 9 programas, tablas dinámicas y gráficas interactivas.
+  tags = Ciénaga de Zapata, Cuba, humedal, Ramsar, Reserva Biosfera, Playa Girón, desarrollo local, biodiversidad, estrategia municipal
+
+// Datos base (también embebidos en el JS del portal para gráficas)
+territorio
+  extensionKm2 = 4162.40
+  cayosKm2 = 85.01
+  tierraFirmeKm2 = 4077.39
+  porcNacional = 3.8
+  porcProvincia = 35.3
+  costasKm = 579.51
+  consejosPopulares = 3
+  asentamientosRurales = 12
+  asentamientosUrbanos = 4
+  delegados = 32
+  plantasAutoctonas = 1000
+  familiasPlantas = 110
+  especiesPeligro = 15
+  especiesReptiles = 50
