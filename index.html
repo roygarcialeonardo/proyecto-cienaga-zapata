@@ -181,6 +181,90 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;paddi
 @media(max-width:1150px){.chart-grid,.chart-grid.flip{grid-template-columns:1fr}}
 @media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr)}.road{grid-template-columns:repeat(3,1fr)}.hero-cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.acc-body-in{padding-left:22px}.meta3{grid-template-columns:1fr}.dafo-list{grid-template-columns:1fr}}
 @media(max-width:680px){.links{display:none;position:absolute;top:60px;right:12px;flex-direction:column;background:#06231c;border:1px solid var(--line2);border-radius:14px;padding:10px;min-width:220px}.links.open{display:flex}#menuBtn{display:block}.g4,.g3,.g2{grid-template-columns:1fr}.road{grid-template-columns:1fr 1fr}.h-xl{font-size:46px}}
+/* ---------- edición global del sitio ---------- */
+#globalEditBtn{margin-left:8px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);border-radius:12px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+#globalEditBtn.on{background:linear-gradient(180deg,#a7f3d0,#6ee7b7);color:#052e24;border-color:transparent}
+body.editing [data-eid]{outline:2px dashed rgba(251,191,36,.65);outline-offset:3px;border-radius:4px}
+body.editing [data-eid]:focus{outline:2px solid var(--em);background:rgba(52,211,153,.07)}
+body.editing img{cursor:pointer}
+#editBar{position:fixed;bottom:16px;right:16px;z-index:360;display:none;gap:8px;align-items:center;background:rgba(6,30,25,.94);border:1px solid var(--em);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);font-size:13px;font-weight:800;color:var(--em2)}
+body.editing #editBar{display:flex}
+#editBar button{border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:12.5px}
+#editBar button:hover{border-color:var(--em)}
+.g-add{display:none;margin:14px 0 0}
+body.editing .g-add{display:inline-flex}
+.g-added{position:relative}
+.g-del{position:absolute;top:8px;right:8px;z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid rgba(248,113,113,.6);background:rgba(20,5,5,.88);color:#fca5a5;font-size:14px;cursor:pointer;line-height:1}
+#heroBgBtn{display:none;position:absolute;top:70px;right:16px;z-index:5;border:1px solid var(--em);background:rgba(6,30,25,.9);color:var(--em2);border-radius:12px;padding:10px 16px;font-weight:800;font-size:13px;cursor:pointer}
+body.editing #heroBgBtn{display:block}
+/* ---------- edición ampliada: tablas, líneas, DAFO ---------- */
+.acc-top{display:flex;align-items:center;gap:8px}
+table.dyn .c-del{display:none}
+body.editing table.dyn .c-del{display:table-cell}
+.c-del button{background:none;border:1px solid rgba(248,113,113,.5);color:#fca5a5;border-radius:8px;cursor:pointer;padding:2px 8px;font-size:12px}
+.g-add-t{display:none}
+body.editing .g-add-t{display:inline-block}
+.g-dafo-add{display:none}
+body.editing .g-dafo-add{display:flex}
+.g-dafo-add select{background:#03120e;border:1px solid var(--line2);color:var(--ink);border-radius:12px;padding:12px;font-size:14px;font-family:inherit}
+.g-dafo-add input{flex:1;min-width:200px;background:#03120e;border:1px solid var(--line2);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;font-family:inherit}
+.acc-del{display:none;background:none;border:1px solid rgba(248,113,113,.5);color:#fca5a5;border-radius:10px;min-width:34px;height:34px;font-size:15px;cursor:pointer;flex:none}
+body.editing .acc-del{display:block}
+.dafo-x{margin-left:auto;background:none;border:1px solid rgba(248,113,113,.5);color:#f87171;border-radius:8px;min-width:26px;height:26px;cursor:pointer;flex:none;font-size:12px}
+.est[data-cyc]{cursor:pointer}
+/* ---------- poblados unificados ---------- */
+.pob-bar-col{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.pob-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mut);font-size:13px;margin:14px 0 4px}
+.pob-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.pob-kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.pob-kpi .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pob-kpi .v{font-family:var(--font-d);font-size:32px;font-weight:800;line-height:1.1;margin-top:2px}
+.pob-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}
+.ed-group{margin-bottom:16px}
+.ed-group h6{margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.ed-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(0,0,0,.22)}
+.ed-row label{font-size:13px;color:var(--ink)}
+.ed-row output{font-weight:800;font-family:var(--font-d);font-size:16px}
+.ed-row input[type=range]{grid-column:1/3;width:100%;accent-color:var(--em)}
+.ed-row input[type=range]:disabled{opacity:.45}
+.dimdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:2px;flex:none}
+.swot4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.swot-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(0,0,0,.22)}
+.swot-head{padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.swot-head b{font-family:var(--font-d);font-size:17px}
+.swot-head .cnt{margin-left:auto;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08)}
+.swot-list{padding:10px 14px;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
+.swot-it{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.swot-it button{margin-left:auto;background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px;flex:none}
+.swot-it button:hover{color:#f87171}
+.swot-add{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.swot-add input{flex:1;background:#03120e;border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13px;font-family:inherit;min-width:0}
+.locked-note{display:flex;gap:10px;align-items:center;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);color:#fcd34d;border-radius:14px;padding:12px 16px;font-size:13.5px;margin-top:14px}
+.edit-on{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;padding:9px 16px;border-radius:99px;border:1px solid var(--line2);cursor:pointer;background:transparent}
+.edit-on.off{color:#fcd34d;background:rgba(251,191,36,.08)}
+.edit-on.on{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.5)}
+#loginModal{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
+#loginModal.on{display:grid}
+.login-card{width:min(420px,94vw);background:linear-gradient(180deg,#0d332a,#071e19);border:1px solid var(--line2);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.login-card h3{margin:0 0 4px;font-family:var(--font-d);font-size:24px}
+.login-card p{color:var(--mut);font-size:13.5px;margin:0 0 8px;line-height:1.6}
+.login-card label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
+.login-card input{width:100%;background:#03120e;border:1px solid var(--line2);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit;box-sizing:border-box}
+.login-err{display:none;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#fca5a5;border-radius:10px;padding:9px 12px;font-size:13px;margin-top:12px}
+.login-err.show{display:block;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.empty-year{text-align:center;padding:44px 20px;border:1.5px dashed var(--line2);border-radius:20px;margin-top:16px;color:var(--mut)}
+.empty-year h3{font-family:var(--font-d);color:var(--ink);font-size:24px;margin:0 0 8px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#06231c;border:1px solid var(--em);color:var(--em2);padding:12px 22px;border-radius:14px;font-size:14px;font-weight:700;z-index:500;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:1000px){.pob-kpis{grid-template-columns:repeat(2,1fr)}.pob-grid{grid-template-columns:1fr}.swot4{grid-template-columns:1fr}}
+/* ---------- aliados ---------- */
+.aliados{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.aliado{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 6px;display:grid;place-items:center;min-height:84px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.aliado:hover{transform:translateY(-4px);border-color:var(--em);box-shadow:var(--shadow)}
+.aliado img{height:44px;width:auto;max-width:100%;object-fit:contain}
+@media(max-width:680px){.aliado img{height:40px}.aliado{min-height:76px}}
 </style>
 
 <div id="progress"></div>
@@ -188,13 +272,13 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;paddi
   <a class="brand" href="#inicio"><span class="brand-mark">🌿</span><span><b>Ciénaga de Zapata</b><small>Estrategia 2026 · 2030</small></span></a>
   <div class="links" id="navLinks">
     <a href="#territorio">Territorio</a><a href="#historia">Historia</a><a href="#biodiversidad">Biodiversidad</a>
-    <a href="#dafo">DAFO</a><a href="#lineas">Líneas</a><a href="#datos">Datos vivos</a><a href="#graficas">Gráficas</a><a href="#galeria">Galería</a>
+    <a href="#dafo">DAFO</a><a href="#lineas">Líneas</a><a href="#poblados">Poblados</a><a href="#datos">Datos vivos</a><a href="#graficas">Gráficas</a><a href="#galeria">Galería</a>
   </div>
-  <button id="menuBtn" aria-label="menú">☰</button>
+  <button id="menuBtn" aria-label="menú">☰</button><button id="globalEditBtn" title="Editar todo el sitio">✏️ Editar</button>
 </div></nav>
 
 <header class="hero" id="inicio">
-  <div class="hero-bg"></div><div class="hero-veil"></div><canvas id="stars"></canvas>
+  <div class="hero-bg"></div><div class="hero-veil"></div><canvas id="stars"></canvas><button id="heroBgBtn" title="Cambiar imagen de fondo">🖼️ Cambiar fondo</button>
   <div class="wrap hero-in">
     <span class="kicker">Humedal · Reserva de Biosfera · Sitio Ramsar</span>
     <h1 class="h-xl">La Ciénaga<br><span class="grad">de Zapata florece</span></h1>
@@ -286,6 +370,11 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;paddi
     <button class="tab" data-d="O">🌅 O · Oportunidades (10)</button>
   </div>
   <div id="dafoBody"></div>
+  <div class="toolbox g-dafo-add" id="dafoAddBar" style="margin-top:12px">
+    <select id="dafoAddK"><option value="D">Debilidad</option><option value="A">Amenaza</option><option value="F">Fortaleza</option><option value="O">Oportunidad</option></select>
+    <input id="dafoAddT" placeholder="＋ Nuevo factor del DAFO municipal…">
+    <button class="btn-xs" id="dafoAddGo">Añadir</button>
+  </div>
 </section>
 
 <!-- LÍNEAS -->
@@ -294,12 +383,56 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;paddi
   <h2 class="h-lg">Seis líneas para <span class="grad">concentrar el esfuerzo</span></h2>
   <p class="sub">Misión: participación popular, capital humano especializado y uso sostenible del mejor humedal del Caribe para elevar la calidad de vida cenaguera. Toca cada línea para ver objetivos, metas y proyectos.</p>
   <div id="accList" style="margin-top:20px"></div>
-  <div class="card" style="margin-top:14px"><span class="tag">9 programas transversales</span><div class="pill-row" id="progPills"></div></div>
+  <div class="card" style="margin-top:14px"><span class="tag">9 programas transversales</span><div class="pill-row" id="progPills"></div><div style="margin-top:10px"><button class="btn-xs g-add-t" id="addLinea">＋ Añadir línea estratégica</button></div></div>
 </section>
+
+<!-- POBLADOS UNIFICADOS -->
+<section class="block reveal" id="poblados">
+  <span class="kicker">06 · Poblados y fichas</span>
+  <h2 class="h-lg">Cuatro poblados, <span class="grad">un mismo espejo</span></h2>
+  <p class="sub">Radar de 4 dimensiones + matriz DAFO con el <b>mismo formato y los mismos colores</b> en los cuatro poblados. Datos cargados para <b>2026</b>; 2027-2030 empiezan vacíos y se llenan año a año. La edición está protegida: pulsa <b>🔒 Acceso edición</b> e inicia sesión.</p>
+  <div class="toolbox pob-bar-col">
+    <div class="seg" id="pobTabs"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div class="seg" id="yearTabs"></div>
+      <div class="seg" id="viewTabs"></div>
+      <span style="flex:1"></span>
+      <button class="edit-on off" id="authBtn">🔒 Acceso edición</button>
+      <button class="btn-xs" id="pobExport">⤓ Reporte .txt</button>
+      <button class="btn-xs" id="pobJson">⤓ JSON</button>
+      <button class="btn-xs" id="pobJsonIn">⤒ Importar</button>
+    </div>
+  </div>
+  <div class="pob-meta" id="pobMeta"></div>
+  <div id="pobEmpty" class="empty-year" hidden></div>
+  <div id="pobBody" hidden>
+    <div class="pob-kpis" id="pobKpis"></div>
+    <div class="pob-grid" id="radarView">
+      <div class="chart-card"><h4>🛰️ Radar 0–10 por dimensión</h4><p id="radarSub">Escala 0–10 · cada color es una dimensión.</p><div style="position:relative;height:380px"><canvas id="chPob"></canvas></div></div>
+      <div class="card"><h3>🎚️ Indicadores</h3><p style="font-size:12.5px" id="edHint">Inicia sesión para editar.</p><div id="pobEditor" style="margin-top:12px;max-height:520px;overflow:auto"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn-xs" id="pobReset">↺ Restablecer 2026</button></div></div>
+    </div>
+    <div id="dafoView" style="margin-top:16px">
+      <div class="toolbox"><input type="search" id="pobQ" placeholder="🔎 Buscar en DAFO…"><div class="seg" id="pobDafoFilter"></div></div>
+      <div class="swot4" id="pobDafo"></div>
+    </div>
+    <div class="locked-note" id="lockNote">🔒 <span><b>Modo lectura.</b> Inicia sesión para editar indicadores, añadir factores DAFO o llenar otros años.</span></div>
+  </div>
+</section>
+
+<div id="editBar"><span>✏️ Editando</span><button id="editReset" title="Borrar todos los cambios del sitio">↺ Restablecer</button><button id="editExit">Salir</button></div><input type="file" id="gFile" accept="image/*" hidden><div id="loginModal"><div class="login-card">
+  <h3>🔒 Acceso de edición</h3>
+  <p>Solo el equipo municipal puede modificar los datos de poblados. La sesión dura hasta cerrar la pestaña.</p>
+  <label>Usuario</label><input id="loginUser" autocomplete="username" placeholder="usuario">
+  <label>Contraseña</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••">
+  <div class="login-err" id="loginErr">❌ Usuario o contraseña incorrectos.</div>
+  <div style="display:flex;gap:10px;margin-top:18px"><button class="btn btn-p" id="loginGo" style="flex:1;justify-content:center">Entrar</button><button class="btn btn-g" id="loginCancel">Cancelar</button></div>
+</div></div>
+<div id="toast"></div>
 
 <!-- DATOS VIVOS / TABLAS DINÁMICAS -->
 <section class="block reveal" id="datos">
-  <span class="kicker">06 · Datos vivos</span>
+  <span class="kicker">07 · Datos vivos</span>
   <h2 class="h-lg">Tablas dinámicas: <span class="grad">toca, filtra, ordena</span></h2>
   <p class="sub">Toda la Estrategia en datos manipulables. <b>Escribe para buscar</b>, filtra por chips y <b>toca los encabezados para ordenar</b>. Exporta a CSV con un clic.</p>
 
@@ -310,10 +443,10 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;paddi
     <button class="chip" data-f1="Corto (2026-2027)">Corto 26-27</button>
     <button class="chip" data-f1="Mediano (2028-2029)">Mediano 28-29</button>
     <button class="chip" data-f1="Largo (2030)">Largo 2030</button>
-    <button class="btn-xs" id="csv1">⬇ Exportar CSV</button>
+    <button class="btn-xs" id="csv1">⬇ Exportar CSV</button><button class="btn-xs g-add-t" id="addMeta">＋ Añadir meta</button>
   </div>
   <div class="tbl-wrap"><table class="dyn" id="tMetas">
-    <thead><tr><th data-k="0">Línea ⇅</th><th data-k="1">Plazo ⇅</th><th data-k="2">Meta ⇅</th></tr></thead><tbody></tbody>
+    <thead><tr><th data-k="0">Línea ⇅</th><th data-k="1">Plazo ⇅</th><th data-k="2">Meta ⇅</th><th class="c-del">✕</th></tr></thead><tbody></tbody>
   </table></div>
   <div class="tbl-foot"><span id="c1"></span><span>Toca un encabezado para ordenar ↑↓</span></div>
 
@@ -323,17 +456,17 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;paddi
     <button class="chip on" data-f2="all">Todos</button>
     <button class="chip" data-f2="implementacion">🟢 En implementación</button>
     <button class="chip" data-f2="formulacion">🟡 En formulación</button>
-    <button class="btn-xs" id="csv2">⬇ Exportar CSV</button>
+    <button class="btn-xs" id="csv2">⬇ Exportar CSV</button><button class="btn-xs g-add-t" id="addProy">＋ Añadir proyecto</button>
   </div>
   <div class="tbl-wrap"><table class="dyn" id="tProy">
-    <thead><tr><th data-k="0">Proyecto ⇅</th><th data-k="1">Línea ⇅</th><th data-k="2">Estado ⇅</th></tr></thead><tbody></tbody>
+    <thead><tr><th data-k="0">Proyecto ⇅</th><th data-k="1">Línea ⇅</th><th data-k="2">Estado ⇅</th><th class="c-del">✕</th></tr></thead><tbody></tbody>
   </table></div>
   <div class="tbl-foot"><span id="c2"></span><span id="totProy"></span></div>
 </section>
 
 <!-- GRÁFICAS -->
 <section class="block reveal" id="graficas">
-  <span class="kicker">07 · Gráficas modernas</span>
+  <span class="kicker">08 · Gráficas modernas</span>
   <h2 class="h-lg">El pulso verdeazul <span class="grad">en gráficos vivos</span></h2>
   <p class="sub">Autoevaluación comunitaria en 4 poblados (24 indicadores). El patrón es claro: <b>fortaleza ambiental y de pertenencia</b>, <b>nudo crítico en economía</b> (equidad, reparto, sostenibilidad financiera).</p>
   <div class="chart-grid">
@@ -363,7 +496,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;paddi
 
 <!-- GOBERNANZA -->
 <section class="block reveal" id="gobernanza">
-  <span class="kicker">08 · Gobernanza</span>
+  <span class="kicker">09 · Gobernanza</span>
   <h2 class="h-lg">El pueblo <span class="grad">gobierna el humedal</span></h2>
   <div class="grid g3" style="margin-top:20px">
     <div class="card"><span class="ico">🗳️</span><h3>Ciclo de gestión</h3><p>Líneas → Políticas → Programas → Proyectos → Evaluación. Informes anuales cada diciembre al CAM y la AMPP, tablero de indicadores con línea base 2026 y actualización al cierre del mandato.</p></div>
@@ -375,7 +508,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;paddi
 
 <!-- GALERÍA -->
 <section class="block reveal" id="galeria">
-  <span class="kicker">09 · Galería</span>
+  <span class="kicker">10 · Galería</span>
   <h2 class="h-lg">Postales de la <span class="grad">Ciénaga viva</span></h2>
   <p class="sub">Naturaleza generada para este portal + láminas auténticas del documento oficial (12 figuras: portada, mapas, radares y cronograma).</p>
   <div class="gal" id="galLive"></div>
@@ -392,6 +525,40 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:#020e0b;paddi
       <span class="pill">✍️ Lic. Oslay Días Pagés · Intendente CAM</span>
       <span class="pill">✍️ Lic. Yuriet Estévez Gutiérrez · Presidente AMPP</span>
     </div>
+  </div>
+</section>
+
+<!-- ALIADOS -->
+<section class="block reveal" id="aliados">
+  <span class="kicker">11 · Aliados e instituciones</span>
+  <h2 class="h-lg">Caminamos <span class="grad">acompañados</span></h2>
+  <p class="sub">Aliados e instituciones participantes en la Estrategia de Desarrollo Municipal de la Ciénaga de Zapata 2026-2030.</p>
+  <div class="grid aliados" style="margin-top:20px">
+    <div class="aliado"><img src="src/img/aliados/delfin.png" alt="Delfinario aliado"></div>
+    <div class="aliado"><img src="src/img/aliados/cnap.png" alt="CNAP"></div>
+    <div class="aliado"><img src="src/img/aliados/ama.png" alt="AMA"></div>
+    <div class="aliado"><img src="src/img/aliados/cimuh.png" alt="CIM-UH"></div>
+    <div class="aliado"><img src="src/img/aliados/icimar.png" alt="ICIMAR"></div>
+    <div class="aliado"><img src="src/img/aliados/agencia.png" alt="Agencia aliada"></div>
+    <div class="aliado"><img src="src/img/aliados/csam.png" alt="CSAM"></div>
+    <div class="aliado"><img src="src/img/aliados/asoc.png" alt="Asociación aliada"></div>
+    <div class="aliado"><img src="src/img/aliados/cips.png" alt="CIPS"></div>
+    <div class="aliado"><img src="src/img/aliados/mintur.png" alt="Mintur"></div>
+    <div class="aliado"><img src="src/img/aliados/tnc.png" alt="The Nature Conservancy"></div>
+    <div class="aliado"><img src="src/img/aliados/iki.png" alt="IKI"></div>
+    <div class="aliado"><img src="src/img/aliados/cuenca.png" alt="Institución aliada"></div>
+    <div class="aliado"><img src="src/img/aliados/fw.png" alt="Institución aliada"></div>
+    <div class="aliado"><img src="src/img/aliados/libreimagen.png" alt="Libre Imagen"></div>
+    <div class="aliado"><img src="src/img/aliados/clearwater.png" alt="Clearwater"></div>
+    <div class="aliado"><img src="src/img/aliados/pajaro.png" alt="Institución aliada"></div>
+    <div class="aliado"><img src="src/img/aliados/cocodrilo.png" alt="Criadero de cocodrilos"></div>
+    <div class="aliado"><img src="src/img/aliados/herederos.png" alt="Herederos"></div>
+    <div class="aliado"><img src="src/img/aliados/stlzoo.png" alt="Saint Louis Zoo"></div>
+    <div class="aliado"><img src="src/img/aliados/nie.png" alt="NIE"></div>
+    <div class="aliado"><img src="src/img/aliados/cedel.png" alt="CEDEL"></div>
+    <div class="aliado"><img src="src/img/aliados/sdl.png" alt="SDL"></div>
+    <div class="aliado"><img src="src/img/aliados/coralcarib.png" alt="CoralCarib"></div>
+    <div class="aliado"><img src="src/img/aliados/risdoc.png" alt="RISDoC"></div>
   </div>
 </section>
 
@@ -419,7 +586,7 @@ addEventListener("scroll",function(){
   var h=document.documentElement, p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
   prog.style.width=p+"%";
   var tt=$("#toTop"); tt.style.display=h.scrollTop>700?"block":"none";
-  var ids=["territorio","historia","biodiversidad","dafo","lineas","datos","graficas","galeria"], cur="";
+  var ids=["territorio","historia","biodiversidad","dafo","lineas","poblados","datos","graficas","galeria"], cur="";
   ids.forEach(function(id){var el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<160)cur=id});
   $$("#navLinks a").forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+cur)});
 },{passive:true});
@@ -510,9 +677,11 @@ var LINEAS=[
  {c:["#c4b5fd","#8b5cf6"],t:"Exportaciones, cooperación e inversión extranjera",o:"Internacionalizar la Ciénaga: turismo de naturaleza como primer renglón exportable + bienes certificados.",l:["Turismo de naturaleza y rural primero","Actores estatales, privados y comunitarios","Compatibilidad con conservación","Articulación MINCEX-ProCuba","Formación en comercio exterior"],m:[["Corto (2026-2027)","Oferta diversificada · 3 productos certificados · cartera de inversión"],["Mediano (2028-2029)","Volumen y valor en alza · 2 proyectos formalizados"],["Largo (2030)","Generación sostenida de divisas integrada al modelo local"]],p:"Turismo de naturaleza · habanero, cangrejo y cobo · agroindustria y bosque"},
  {c:["#f9a8d4","#ec4899"],t:"Bienestar y Hábitat sostenible",o:"Vivienda adecuada, servicios equitativos, entorno saludable y cohesión comunitaria.",l:["Mejoramiento de vivienda","Residuos: reciclaje y compostaje","Agua y saneamiento universal","Espacios públicos","Movilidad sostenible","Cohesión social"],m:[["Corto (2026-2027)","Casa Limpia en 5 comunidades · 50 viviendas críticas"],["Mediano (2028-2029)","90% agua y saneamiento · residuos en todo el municipio"],["Largo (2030)","80% de asentamientos con hábitat mejorado"]],p:"Casa Limpia · Movilidad Sostenible · Viva mi Barrio · Mendive"}
 ];
+function renderLineas(){
+var _au=(typeof isAuthed==='function'&&isAuthed());
 $("#accList").innerHTML=LINEAS.map(function(L,i){
- return "<div class='acc"+(i===0?" open":"")+"'><button class='acc-head'><span class='n' style='--c1:"+L.c[0]+";--c2:"+L.c[1]+"'>0"+(i+1)+"</span><h3>"+L.t+"</h3><span class='plus'>+</span></button>"+
- "<div class='acc-body'><div class='acc-body-in'><h5>🎯 Objetivo general</h5>"+L.o+"<h5>🧭 Lineamientos</h5><div class='pill-row'>"+L.l.map(function(x){return "<span class='pill'>"+x+"</span>"}).join("")+"</div><h5>📍 Metas</h5><div class='meta3'>"+L.m.map(function(m){return "<div><b>"+m[0]+"</b>"+m[1]+"</div>"}).join("")+"</div><h5>🧩 Programas y proyectos</h5>"+L.p+"</div></div></div>"}).join("");
+ return "<div class='acc"+(i===0?" open":"")+"'><div class='acc-top'><button class='acc-head' style='flex:1'><span class='n' style='--c1:"+L.c[0]+";--c2:"+L.c[1]+"'>0"+(i+1)+"</span><h3 data-eid='mline-t-"+i+"'>"+L.t+"</h3><span class='plus'>+</span></button>"+(_au?"<button class='acc-del' data-al='"+i+"' title='Eliminar línea'>✕</button>":"")+"</div>"+
+ "<div class='acc-body'><div class='acc-body-in' data-eid='mline-b-"+i+"'><h5>🎯 Objetivo general</h5>"+L.o+"<h5>🧭 Lineamientos</h5><div class='pill-row'>"+L.l.map(function(x){return "<span class='pill'>"+x+"</span>"}).join("")+"</div><h5>📍 Metas</h5><div class='meta3'>"+L.m.map(function(m){return "<div><b>"+m[0]+"</b>"+m[1]+"</div>"}).join("")+"</div><h5>🧩 Programas y proyectos</h5>"+L.p+"</div></div></div>"}).join("");
 $$(".acc").forEach(function(a){
   var b=$(".acc-body",a);
   if(a.classList.contains("open"))b.style.maxHeight=b.scrollHeight+"px";
@@ -522,6 +691,10 @@ $$(".acc").forEach(function(a){
     b.style.maxHeight=open?b.scrollHeight+"px":null;
   });
 });
+$$(".acc-del").forEach(function(x){x.addEventListener("click",function(ev){ev.stopPropagation();if(!isAuthed()){openLogin();return;}LINEAS.splice(+x.dataset.al,1);lineasSave();renderLineas();geRefresh();pobToast('Línea eliminada');});});
+try{if(typeof geInitBoxes==='function')geInitBoxes();}catch(e){}
+}
+renderLineas();
 $("#progPills").innerHTML=["1 Educación Ambiental","2 Resp. Social Mendive","3 Desechos sólidos","4 Viva mi Barrio","5 Turismo Local Sostenible","6 Alimentos sanos","7 Energía renovable","8 Manejo APRM","9 Exportaciones e inversión"].map(function(p){return "<span class='pill'>"+p+"</span>"}).join("");
 
 /* ---- TABLAS DINÁMICAS ---- */
@@ -579,10 +752,14 @@ function dynTable(tid,qid,cid,fAttr,fVal){
       return okF&&(r.join(" ").toLowerCase().indexOf(s)>-1);
     });
     if(sortK>=0)rows.sort(function(a,b){return (a[sortK]>b[sortK]?1:-1)*(asc?1:-1)});
+    var _ed=isAuthed();
     tb.innerHTML=rows.map(function(r){
-      if(tid==="#tMetas")return "<tr><td><b style='color:var(--em2)'>"+r[0]+"</b></td><td style='white-space:nowrap'>"+r[1]+"</td><td>"+r[2]+"</td></tr>";
+      var _ri=(tid==="#tMetas"?METAS:PROY).indexOf(r);
+      var _ce=_ed?" contenteditable='true'":"";
+      var _del=_ed?"<td class='c-del'><button data-delt='"+tid+":"+_ri+"' title='Eliminar fila'>✕</button></td>":"";
+      if(tid==="#tMetas")return "<tr><td data-t='m' data-i='"+_ri+"' data-c='0'"+_ce+"><b style='color:var(--em2)'>"+r[0]+"</b></td><td data-t='m' data-i='"+_ri+"' data-c='1'"+_ce+" style='white-space:nowrap'>"+r[1]+"</td><td data-t='m' data-i='"+_ri+"' data-c='2'"+_ce+">"+r[2]+"</td>"+_del+"</tr>";
       var cls=r[2]==="implementacion"?"e-impl":(r[2]==="formulacion"?"e-form":"e-base");
-      return "<tr><td><b>"+r[0]+"</b></td><td style='color:var(--mut)'>"+r[1]+"</td><td><span class='est "+cls+"'>"+r[3]+"</span></td></tr>";
+      return "<tr><td data-t='p' data-i='"+_ri+"' data-c='0'"+_ce+"><b>"+r[0]+"</b></td><td data-t='p' data-i='"+_ri+"' data-c='1'"+_ce+" style='color:var(--mut)'>"+r[1]+"</td><td><span class='est "+cls+"'"+(_ed?" data-cyc='p:"+_ri+"' title='Toca para cambiar el estado'":"")+">"+r[3]+"</span></td>"+_del+"</tr>";
     }).join("")||"<tr><td colspan='3' style='text-align:center;color:var(--mut);padding:26px'>😶 Sin resultados — prueba otra búsqueda</td></tr>";
     $(cid).textContent=rows.length+" resultados";
     if(tid==="#tProy")$("#totProy").textContent=PROY.filter(function(r){return r[2]==="implementacion"}).length+" en implementación · "+PROY.length+" totales";
@@ -637,6 +814,169 @@ new Chart($("#chRuta"),rutaCfg);
 /* roadmap */
 var ROAD=[["01","Socializar","Talleres por poblado + síntesis municipal.", "15%"],["02","Priorizar","3-4 indicadores críticos por zona, metas 12/24 m.", "30%"],["03","Planes","Responsables, recursos y seguimiento en la EDM.", "45%"],["04","Pilotos","Fondo rotatorio + transparencia de beneficios.", "65%"],["05","Re-medir","Segunda autoevaluación radar a 18-24 meses.", "85%"],["06","Referente","Ciénaga, territorio verdeazul de referencia.", "100%"]];
 $("#road").innerHTML=ROAD.map(function(s){return "<div class='step' style='--p:"+s[3]+"'><b>"+s[0]+"</b><h6>"+s[1]+"</h6><p>"+s[2]+"</p></div>"}).join("");
+
+/* ---- POBLADOS UNIFICADOS: radar + DAFO por año, edición con clave ---- */
+var DIMU={eco:{n:'Económico',c:'#fb923c'},gob:{n:'Gobernanza',c:'#22d3ee'},soc:{n:'Social',c:'#f472b6'},amb:{n:'Sostenibilidad Ambiental',c:'#34d399'}};
+var DIMORD=['eco','gob','soc','amb'];
+var SWOTU={D:{n:'Debilidades',s:'Factores internos a superar',c:'#f87171'},A:{n:'Amenazas',s:'Riesgos externos',c:'#fbbf24'},F:{n:'Fortalezas',s:'Activos internos',c:'#34d399'},O:{n:'Oportunidades',s:'Ventajas externas',c:'#22d3ee'}};
+var POBYEARS=[2026,2027,2028,2029,2030];
+var ADMIN={u:'admin',p:'cienaga2026'}; /* ← CAMBIA AQUÍ el usuario y la contraseña de edición */
+var POBDEF={
+ giron:{nombre:'Playa Girón',ficha:'Poblado Girón',d26:{axes:[["eco","Beneficios compartidos",2],["eco","Equidad",3],["eco","Creación de empleo",5],["eco","Reparto de beneficios",4],["eco","Encadenamiento productivo",2],["eco","Sostenibilidad financiera",1],["eco","Visión compartida",1],["gob","Propiedad compartida / colectiva",3],["gob","Sentido de pertenencia",5],["gob","Compartir y adquirir conocimientos",8],["gob","Conectar con actores locales clave",7],["gob","Compartir la toma de decisiones",2],["soc","Promover y comprar productos locales",5],["soc","Trabajo decente",3],["soc","Apoyo de redes y asociación",2],["soc","Empoderamiento y capacitación",4],["soc","Visibilidad y reconocimiento",3],["soc","Inclusión social",2],["amb","Gestión de residuos y suelos",2],["amb","Bajas emisiones de GEI",9],["amb","Resiliencia climática",3],["amb","Uso eficiente de energía / renovables",2],["amb","Protege la biodiversidad",3],["amb","Evita contaminación de suelo, aire y agua",4],["amb","Uso correcto y ahorro del agua",6]],swot:{D:['Empleo (falta de fuentes de empleo)','Acceso al agua potable','Envejecimiento de la población','Baja natalidad','Encadenamiento productivo (insuficiente)','Conectividad','Deficiente producción de alimentos','Desechos sólidos','Transporte'],A:['Tala indiscriminada','Eventos climatológicos','Indisciplina social'],F:['Recursos naturales','Atractivos turísticos','Capacidad intelectual','Infraestructura y emprendimiento con potencial','Proyectos de cooperación internacional','Claustro de profesores para la enseñanza'],O:['Vivir dentro de un área protegida']}}},
+ ceiba:{nombre:'La Ceiba',ficha:'Poblado La Ceiba',d26:{axes:[["eco","Beneficios compartidos",3],["eco","Equidad",2],["eco","Creación de empleo / Reparto de beneficios",2],["eco","Encadenamiento productivo",1],["eco","Sostenibilidad financiera",1],["eco","Visión compartida / Enfoque participativo",4],["gob","Propiedad compartida / colectiva",5],["gob","Sentido de pertenencia",6],["gob","Compartir y adquirir conocimientos",6],["gob","Sentido de pertenencia (comunitario)",7],["gob","Compartir conocimientos (gestión)",6],["gob","Conectar con actores locales clave",5],["gob","Compartir la toma de decisiones",1],["soc","Promover y comprar productos locales",1],["soc","Trabajo decente",3],["soc","Apoyo de redes y asociaciones",7],["soc","Empoderamiento y capacitación",5],["soc","Visibilidad y reconocimiento",7],["soc","Oportunidad a todos",4],["amb","Bajas emisiones de GEI",9],["amb","Resiliencia climática y ciclónica",6],["amb","Uso eficiente de la energía (renovable)",3],["amb","Protege la biodiversidad",3],["amb","Evita la contaminación de suelo, aire y agua",3],["amb","Uso correcto y ahorro del agua",7]],swot:{D:['Ubicación geográfica difícil','Transporte','Comunicación','Gestión comercial','Acceso a la atención médica','Falta de financiamiento para emprender'],A:['Estado crítico de los viales','Tala indiscriminada'],F:['Cultura productiva','Fuerte identidad cultural','Interés participativo','Proyecto sociocultural El Colibrí','Proyecto internacional Transformar'],O:['Recursos naturales']}}},
+ guasasa:{nombre:'Guasasa',ficha:'Poblado Guasasa',d26:{axes:[["eco","Viabilidad y respuesta económica",2],["eco","Beneficios compartidos",2],["eco","Equidad",1],["eco","Creación de empleos",7],["eco","Propiedad colectiva o compartida",1],["eco","Encadenamientos productivos",1],["eco","Sostenibilidad financiera",1],["gob","Visión compartida / Enfoque participativo",1],["gob","Propiedad compartida / colectiva",1],["gob","Sentido de pertenencia",1],["gob","Compartir y adquirir conocimientos",1],["gob","Conecta con actores locales clave",1],["gob","Compartir la toma de decisiones",1],["soc","Redes y asociaciones / Trabajo decente / Compra local",4],["soc","Empoderamiento y capacitación",6],["soc","Visibilidad y reconocimiento",7],["soc","Oportunidades / Vulnerabilidades",6],["soc","Inclusión social y equidad",1],["amb","Bajas emisiones de GEI",5],["amb","Resiliencia climática y ciclónica",6],["amb","Uso eficiente de la energía (renovable)",6],["amb","Uso correcto y ahorro del agua",9],["amb","Proteger la biodiversidad",2],["amb","Evita contaminación de suelo, aire y agua",2]],swot:{D:['Falta de empleo','Falta de sentido de pertenencia','No acceso a agua potable','Dificultad en la movilidad','Bajo acceso a la atención médica','Ninguna conectividad','Migración','Falta de participación juvenil en capacitación'],A:['Eventos climatológicos','Inundación y tala en primera línea de costa','Escasez de suministros para reparar viviendas','Actividad delictiva'],F:['Energía renovable 90%','Recursos naturales','Brigada de silvicultura','Proyectos de subvención en el poblado','Cultura y capacitación','Formación de capacidades','Liderazgo de la delegada en la comunidad'],O:['Acceso a los recursos naturales','Atractivos turísticos','Legislación favorable a nuevos actores económicos']}}},
+ f124:{nombre:'Cayo Ramona',ficha:'Poblado Cayo Ramona',d26:{axes:[["eco","Beneficios compartidos",6],["eco","Equidad",5],["eco","Empleo / Reparto / Propiedad colectiva",1],["eco","Encadenamiento productivo",1],["eco","Sostenibilidad financiera",2],["gob","Visión compartida / Enfoque participativo",3],["gob","Propiedad colectiva o compartida",4],["gob","Sentido de pertenencia",6],["gob","Compartir y adquirir conocimientos",8],["gob","Conectar con actores locales clave",5],["gob","Compartir la toma de decisiones",4],["soc","Promover y comprar productos locales",3],["soc","Trabajo decente",7],["soc","Apoyo a redes y asociaciones",7],["soc","Empoderamiento y capacitación",7],["soc","Visibilidad y reconocimiento",6],["soc","Oportunidad a trabajadores",4],["amb","Bajas emisiones de GEI",8],["amb","Resiliencia climática y ecológica",8],["amb","Uso eficiente de la energía renovable",2],["amb","Protege la biodiversidad",3],["amb","Evita la contaminación de suelo, aire y agua",6],["amb","Uso eficiente y ahorro del agua",5]],swot:{D:['Acceso al agua potable','Acceso a la comunicación','Empleo','Transporte','Producción de alimento','Salud (falta de medicamentos)','Acceso a financiamiento','Formación de capacidades','Gestión comercial','Falta de iniciativa'],A:['Falta de conectividad','Tala indiscriminada','Contaminación del agua'],F:['La educación','Participación popular','Infraestructura','Trabajadores sociales'],O:['Recursos naturales','Uso de infraestructura','Creación de nuevas iniciativas','Capacitación','Voluntad política con nuevas iniciativas económicas']}}}
+};
+function pobClone(o){return JSON.parse(JSON.stringify(o));}
+var POBST={pob:'giron',year:2026,view:'all',q:'',f:'all'};
+var POBDB={};
+Object.keys(POBDEF).forEach(function(k){POBDB[k]={nombre:POBDEF[k].nombre,ficha:POBDEF[k].ficha,data:{2026:pobClone(POBDEF[k].d26)}};});
+try{var _ov=JSON.parse(localStorage.getItem('cz_poblados_v1')||'null');if(_ov){Object.keys(_ov).forEach(function(k){if(!POBDB[k])return;Object.keys(_ov[k]).forEach(function(y){if(_ov[k][y]&&_ov[k][y].axes)POBDB[k].data[y]=_ov[k][y];});});}}catch(_e){}
+function pobSave(){try{var o={};Object.keys(POBDB).forEach(function(k){o[k]={};Object.keys(POBDB[k].data).forEach(function(y){if(POBDB[k].data[y])o[k][y]=POBDB[k].data[y];});});localStorage.setItem('cz_poblados_v1',JSON.stringify(o));}catch(_e){}}
+function pobData(){var P=POBDB[POBST.pob];return (P&&P.data[POBST.year])||null;}
+function isAuthed(){try{return sessionStorage.getItem('cz_edit')==='1';}catch(e){return false;}}
+function pobToast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2600);}
+function pobMean(d){var s=0,n=0;d.axes.forEach(function(a){if(a[0]===d._k){s+=a[2];n++;}});return n?s/n:0;}
+function pobStats(){var d=pobData(),out={dims:{},global:0},s=0,n=0;DIMORD.forEach(function(k){var ss=0,nn=0;d.axes.forEach(function(a){if(a[0]===k){ss+=a[2];nn++;}});out.dims[k]={m:nn?ss/nn:0,n:nn};s+=ss;n+=nn;});out.global=n?s/n:0;out.nAxes=d.axes.length;var nd=0;['D','A','F','O'].forEach(function(c){nd+=(d.swot[c]||[]).length;});out.nDafo=nd;return out;}
+function renderPobTabs(){$('#pobTabs').innerHTML=Object.keys(POBDB).map(function(k){return "<button class='chip"+(POBST.pob===k?" on":"")+"' data-pob='"+k+"'>"+POBDB[k].nombre+"</button>"}).join('');
+$$('#pobTabs .chip').forEach(function(ch){ch.addEventListener('click',function(){POBST.pob=ch.dataset.pob;POBST.q='';POBST.f='all';var q=$('#pobQ');if(q)q.value='';renderPob();});});}
+function renderYearTabs(){$('#yearTabs').innerHTML=POBYEARS.map(function(y){var has=POBDB[POBST.pob].data[y];return "<button class='chip"+(POBST.year===y?" on":"")+"' data-y='"+y+"'>"+y+(has?"":" ○")+"</button>"}).join('');
+$$('#yearTabs .chip').forEach(function(ch){ch.addEventListener('click',function(){POBST.year=+ch.dataset.y;renderPob();});});}
+function renderViewTabs(){var V=[['all','Vista completa'],['radar','🛰️ Radar'],['swot','🧩 DAFO']];$('#viewTabs').innerHTML=V.map(function(v){return "<button class='chip"+(POBST.view===v[0]?" on":"")+"' data-v='"+v[0]+"'>"+v[1]+"</button>"}).join('');
+$$('#viewTabs .chip').forEach(function(ch){ch.addEventListener('click',function(){POBST.view=ch.dataset.v;renderPob();});});}
+function renderPobKpis(st){$('#pobKpis').innerHTML=DIMORD.map(function(k){var m=st.dims[k],c=DIMU[k].c;return "<div class='pob-kpi'><div class='t'><span class='dimdot' style='background:"+c+"'></span><span style='color:"+c+"'>"+DIMU[k].n+"</span></div><div class='v'>"+m.m.toFixed(1)+"</div><div class='count-sub'>"+m.n+" indicadores · "+Math.round(m.m*10)+"%</div><div class='bar'><i style='width:"+(m.m*10)+"%;background:"+c+"'></i></div></div>"}).join('');}
+function renderPobRadar(){var d=pobData();if(!window.Chart)return;if(window._pobChart){try{window._pobChart.destroy();}catch(e){}window._pobChart=null;}
+var labels=d.axes.map(function(a){return a[1];});
+var ds=DIMORD.map(function(k){return{label:DIMU[k].n,data:d.axes.map(function(a){return a[0]===k?a[2]:null;}),borderColor:DIMU[k].c,backgroundColor:DIMU[k].c+'55',pointBackgroundColor:DIMU[k].c,pointBorderColor:'#041613',borderWidth:2.5,pointRadius:3.5,spanGaps:true};});
+window._pobChart=new Chart($('#chPob'),{type:'radar',data:{labels:labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:11,padding:14}}},scales:{r:{min:0,max:10,ticks:{stepSize:2,backdropColor:'transparent'},grid:{color:'rgba(150,255,210,.14)'},angleLines:{color:'rgba(150,255,210,.14)'},pointLabels:{font:{size:9},color:'#c9e8d8'}}}}});}
+function renderPobEditor(){var d=pobData(),au=isAuthed();$('#pobEditor').innerHTML=DIMORD.map(function(k){var rows=d.axes.map(function(a,i){if(a[0]!==k)return '';return "<div class='ed-row'><label>"+a[1]+"</label><output>"+a[2]+"</output><input type='range' min='0' max='10' step='1' value='"+a[2]+"' data-i='"+i+"'"+(au?"":" disabled")+"></div>";}).join('');
+return "<div class='ed-group'><h6 style='color:"+DIMU[k].c+"'>● "+DIMU[k].n+"</h6>"+rows+"</div>";}).join('');
+$$('#pobEditor input[type=range]').forEach(function(r){r.addEventListener('input',function(){if(!isAuthed()){openLogin();return;}var dd=pobData();dd.axes[+r.dataset.i][2]=+r.value;r.parentNode.querySelector('output').textContent=r.value;pobSave();pobLive();});});}
+function pobLive(){var d=pobData();if(!d)return;var st=pobStats();renderPobKpis(st);var P=POBDB[POBST.pob];$('#pobMeta').innerHTML="📋 <b>"+P.ficha+"</b> · año "+POBST.year+" · "+st.nAxes+" indicadores · promedio <b>"+st.global.toFixed(1)+"/10</b> · DAFO "+st.nDafo+" factores";renderPobRadar();}
+function renderPobDafoFilter(){var F=[['all','Todas'],['D','D'],['A','A'],['F','F'],['O','O']];$('#pobDafoFilter').innerHTML=F.map(function(f){return "<button class='chip"+(POBST.f===f[0]?" on":"")+"' data-f='"+f[0]+"'>"+f[1]+"</button>"}).join('');
+$$('#pobDafoFilter .chip').forEach(function(ch){ch.addEventListener('click',function(){POBST.f=ch.dataset.f;renderPobDafo();renderPobDafoFilter();});});}
+function renderPobDafo(){var d=pobData();if(!d)return;var au=isAuthed(),q=(POBST.q||'').toLowerCase();$('#pobDafo').innerHTML=['D','A','F','O'].filter(function(c){return POBST.f==='all'||POBST.f===c;}).map(function(c){var items=(d.swot[c]||[]).map(function(t,i){return {t:t,i:i};}).filter(function(o){return !q||o.t.toLowerCase().indexOf(q)>-1;});
+return "<div class='swot-card'><div class='swot-head' style='border-bottom:2px solid "+SWOTU[c].c+"'><span style='background:"+SWOTU[c].c+";color:#041613;font-weight:800;border-radius:9px;padding:3px 11px;font-size:13px'>"+c+"</span><b>"+SWOTU[c].n+"</b><span class='cnt'>"+items.length+"</span></div><div class='swot-list'>"+(items.map(function(o){return "<div class='swot-it'><span style='color:"+SWOTU[c].c+"'>●</span><span>"+o.t+"</span>"+(au?"<button data-c='"+c+"' data-i='"+o.i+"' title='Eliminar'>✕</button>":"")+"</div>"}).join('')||"<div style='color:var(--dim);font-size:13px;padding:8px'>Sin factores — añade el primero abajo.</div>")+"</div>"+(au?"<div class='swot-add'><input placeholder='+ Añadir factor…' data-c='"+c+"'><button class='btn-xs' data-add='"+c+"'>Añadir</button></div>":"")+"</div>";}).join('')||"<div style='color:var(--mut)'>Sin resultados para este filtro.</div>";
+$$('#pobDafo [data-add]').forEach(function(b){b.addEventListener('click',function(){var inp=$('#pobDafo input[data-c="'+b.dataset.add+'"]');var v=(inp.value||'').trim();if(!v)return;pobData().swot[b.dataset.add].push(v);pobSave();renderPobDafo();pobToast('Factor añadido a '+b.dataset.add);});});
+$$('#pobDafo .swot-add input').forEach(function(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var b=$('#pobDafo [data-add="'+inp.dataset.c+'"]');if(b)b.click();}});});
+$$('#pobDafo .swot-it button').forEach(function(b){b.addEventListener('click',function(){pobData().swot[b.dataset.c].splice(+b.dataset.i,1);pobSave();renderPobDafo();pobToast('Factor eliminado');});});}
+function renderPob(){renderPobTabs();renderYearTabs();renderViewTabs();renderPobDafoFilter();
+var P=POBDB[POBST.pob],d=pobData(),au=isAuthed();
+var ab=$('#authBtn');ab.textContent=au?'🟢 Editando · salir':'🔒 Acceso edición';ab.className='edit-on '+(au?'on':'off');
+if(!d){$('#pobBody').hidden=true;var e=$('#pobEmpty');e.hidden=false;
+e.innerHTML="<h3>📭 "+POBST.year+" · sin datos</h3><p style='max-width:560px;margin:0 auto 18px'>Este año aún no tiene levantamiento en <b>"+P.nombre+"</b>. Cópialo desde 2026 como punto de partida o empieza desde cero.</p><div style='display:flex;gap:10px;justify-content:center;flex-wrap:wrap'><button class='btn btn-p' id='pobCopy'>📋 Copiar base 2026</button><button class='btn btn-g' id='pobBlank'>＋ Empezar vacío</button></div>";
+$('#pobMeta').innerHTML="📋 <b>"+P.ficha+"</b> · año "+POBST.year+" · <b>sin datos</b>";
+$('#pobCopy').addEventListener('click',function(){if(!isAuthed()){openLogin();return;}var base=POBDB[POBST.pob].data[2026]||POBDEF[POBST.pob].d26;POBDB[POBST.pob].data[POBST.year]=pobClone(base);pobSave();renderPob();pobToast('Año '+POBST.year+' creado desde 2026');});
+$('#pobBlank').addEventListener('click',function(){if(!isAuthed()){openLogin();return;}var base=POBDEF[POBST.pob].d26;POBDB[POBST.pob].data[POBST.year]={axes:base.axes.map(function(a){return [a[0],a[1],0];}),swot:{D:[],A:[],F:[],O:[]}};pobSave();renderPob();pobToast('Año '+POBST.year+' creado vacío');});
+return;}
+$('#pobEmpty').hidden=true;$('#pobBody').hidden=false;
+$('#radarView').style.display=(POBST.view==='swot')?'none':'grid';
+$('#dafoView').style.display=(POBST.view==='radar')?'none':'block';
+var st=pobStats();renderPobKpis(st);
+$('#pobMeta').innerHTML="📋 <b>"+P.ficha+"</b> · año "+POBST.year+" · "+st.nAxes+" indicadores · promedio <b>"+st.global.toFixed(1)+"/10</b> · DAFO "+st.nDafo+" factores";
+$('#lockNote').style.display=au?'none':'flex';
+$('#edHint').textContent=au?'Mueve los deslizadores — se guarda solo en este navegador.':'Inicia sesión para editar.';
+renderPobRadar();renderPobEditor();renderPobDafo();}
+function openLogin(){$('#loginModal').classList.add('on');$('#loginErr').classList.remove('show');setTimeout(function(){$('#loginUser').focus();},60);}
+function closeLogin(){$('#loginModal').classList.remove('on');$('#loginUser').value='';$('#loginPass').value='';}
+function pobExportTxt(){var d=pobData();if(!d){pobToast('Nada que exportar: año vacío');return;}var P=POBDB[POBST.pob],st=pobStats();
+var L=[];L.push('CIÉNAGA DE ZAPATA · '+P.ficha.toUpperCase()+' · AÑO '+POBST.year);L.push('Promedio global: '+st.global.toFixed(1)+'/10 · '+st.nAxes+' indicadores · '+st.nDafo+' factores DAFO');L.push('');
+DIMORD.forEach(function(k){L.push('== '+DIMU[k].n.toUpperCase()+' ('+st.dims[k].m.toFixed(1)+'/10) ==');d.axes.forEach(function(a){if(a[0]===k)L.push('  ['+a[2]+'/10] '+a[1]);});L.push('');});
+['D','A','F','O'].forEach(function(c){L.push('== '+c+' · '+SWOTU[c].n.toUpperCase()+' ==');(d.swot[c]||[]).forEach(function(t){L.push('  - '+t);});L.push('');});
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(["\ufeff"+L.join('\n')],{type:'text/plain'}));a.download='poblado-'+POBST.pob+'-'+POBST.year+'.txt';a.click();pobToast('Reporte descargado');}
+$('#authBtn').addEventListener('click',function(){if(isAuthed()){try{sessionStorage.removeItem('cz_edit');}catch(e){}renderPob();pobToast('Sesión de edición cerrada');}else openLogin();});
+$('#loginCancel').addEventListener('click',closeLogin);
+$('#loginModal').addEventListener('click',function(e){if(e.target.id==='loginModal')closeLogin();});
+$('#loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')$('#loginGo').click();});
+$('#loginGo').addEventListener('click',function(){var u=$('#loginUser').value.trim(),p=$('#loginPass').value;if(u===ADMIN.u&&p===ADMIN.p){try{sessionStorage.setItem('cz_edit','1');}catch(e){}closeLogin();renderPob();pobToast('Sesión iniciada · modo edición');}else{$('#loginErr').classList.add('show');}});
+$('#pobExport').addEventListener('click',pobExportTxt);
+$('#pobJson').addEventListener('click',function(){var P=POBDB[POBST.pob];var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({poblado:POBST.pob,ficha:P.ficha,data:P.data},null,2)],{type:'application/json'}));a.download='poblado-'+POBST.pob+'.json';a.click();});
+$('#pobJsonIn').addEventListener('click',function(){if(!isAuthed()){openLogin();return;}var inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);var dd=o.data&&o.data[POBST.year]?o.data[POBST.year]:(o.axes?o:null);if(!dd||!dd.axes)throw 0;POBDB[POBST.pob].data[POBST.year]=dd;pobSave();renderPob();pobToast('Año '+POBST.year+' importado');}catch(e){pobToast('JSON no válido');}};r.readAsText(f);};inp.click();});
+$('#pobReset').addEventListener('click',function(){if(!isAuthed()){openLogin();return;}if(!confirm('¿Restablecer los valores originales de 2026 en '+POBDB[POBST.pob].nombre+'?'))return;POBDB[POBST.pob].data[POBST.year]=pobClone(POBDEF[POBST.pob].d26);pobSave();renderPob();pobToast('Valores restablecidos');});
+$('#pobQ').addEventListener('input',function(){POBST.q=$('#pobQ').value;renderPobDafo();});
+renderPob();
+
+/* ---- EDICIÓN GLOBAL DEL SITIO (textos, imágenes y bloques) ---- */
+var GE_STORE='cz_site_edits_v1';
+var geData={texts:{},imgs:{},added:{}};
+try{var _g=JSON.parse(localStorage.getItem(GE_STORE)||'null');if(_g&&_g.texts)geData=_g;}catch(_e){}
+function geSave(){try{localStorage.setItem(GE_STORE,JSON.stringify(geData));}catch(e){pobToast('⚠️ Almacenamiento lleno: usa una imagen más ligera');}}
+var _geSaveT=null;function geSaveSoon(){clearTimeout(_geSaveT);_geSaveT=setTimeout(geSave,500);}
+var _eidN=0;
+function geEid(el){if(!el.dataset.eid){el.dataset.eid='ge'+(_eidN++);}else{var n=parseInt(el.dataset.eid.slice(2),10);if(!isNaN(n)&&n>=_eidN)_eidN=n+1;}return el.dataset.eid;}
+var GE_SEL=['.hero .h-xl', '.hero .sub', '.hero .badge', '.block .kicker', '.block .h-lg', '.block > .sub', '.card h3', '.card p', '.chart-card h4', '.chart-card p', '.quote', 'figcaption', '.hstat span', '.count-sub', '.tl-item .yr', '.tl-item h4', '.tl-item p', '.dafo-item span', '.meta3 div', '.acc-head h3', '.acc-body-in', 'footer .wrap'];
+function geEls(){var out=[];GE_SEL.forEach(function(sel){$$(sel).forEach(function(el){if(el.closest('#poblados,#graficas,#loginModal,#editBar,nav.top,table,.toolbox,.tabs,#cpPanel'))return;out.push(el);});});return out;}
+var geImgN=0;
+function geImgs(){return $$('img').filter(function(im){if(im.id==='lbImg')return false;if(im.closest('#loginModal,#editBar'))return false;return true;});}
+function geApply(){geEls().forEach(function(el){var id=geEid(el);if(geData.texts[id]!==undefined)el.innerHTML=geData.texts[id];});
+geImgs().forEach(function(im){if(!im.dataset.imgkey)im.dataset.imgkey='img'+(geImgN++);var k=im.dataset.imgkey;if(geData.imgs[k])im.src=geData.imgs[k];});
+if(geData.imgs['hero-bg']){var hb=$('.hero-bg');if(hb)hb.style.backgroundImage='url("'+geData.imgs['hero-bg']+'")';}}
+document.addEventListener('input',function(e){if(!document.body.classList.contains('editing'))return;var t=e.target&&e.target.closest?e.target.closest('[data-eid]'):null;if(t){var h=t.innerHTML;if(h.indexOf('g-del')>-1){var tmp=document.createElement('div');tmp.innerHTML=h;var bd=tmp.querySelector('.g-del');if(bd)bd.remove();h=tmp.innerHTML;}geData.texts[t.dataset.eid]=h;geSaveSoon();}});
+var gePendingImg=null,gePendingHero=false;
+function gePick(img,hero){gePendingImg=img||null;gePendingHero=!!hero;$('#gFile').click();}
+document.addEventListener('click',function(e){if(!document.body.classList.contains('editing'))return;var t=e.target;if(!t||!t.closest)return;
+if(t.closest('#heroBgBtn')){e.preventDefault();e.stopPropagation();gePick(null,true);return;}
+if(t.tagName==='IMG'&&!t.closest('#loginModal,#editBar')){if(t.id==='lbImg')return;e.preventDefault();e.stopPropagation();if(!t.dataset.imgkey)t.dataset.imgkey='img'+(geImgN++);gePick(t,false);}},true);
+$('#gFile').addEventListener('change',function(){var f=this.files[0];this.value='';if(!f)return;if(f.size>2500000){pobToast('⚠️ Imagen muy pesada (>2.5 MB): usa una más ligera');return;}
+var r=new FileReader();r.onload=function(){var url=r.result;try{
+if(gePendingHero){$('.hero-bg').style.backgroundImage='url("'+url+'")';geData.imgs['hero-bg']=url;}
+else if(gePendingImg){gePendingImg.src=url;geData.imgs[gePendingImg.dataset.imgkey]=url;}
+geSave();pobToast('🖼️ Imagen actualizada');}catch(e){pobToast('⚠️ No se pudo guardar la imagen');}};r.readAsDataURL(f);});
+function geSerialize(gaid){var box=document.querySelector('[data-gaid="'+gaid+'"]');if(!box)return;var arr=[];$$('.g-added',box).forEach(function(n){var c=n.cloneNode(true);var del=c.querySelector('.g-del');if(del)del.remove();arr.push(c.outerHTML);});geData.added[gaid]=arr;geSave();}
+function geBoxes(){return $$('.grid,.tl,.gal,.pill-row,.road,.hero-cards,.badges').filter(function(b){if(b.closest('#poblados,#cpPanel,#dafoBody,#loginModal,#editBar,footer'))return false;if(!b.firstElementChild)return false;return true;});}
+function geInitBoxes(){geBoxes().forEach(function(box,idx){if(!box.dataset.gaid)box.dataset.gaid='gb'+idx;var gaid=box.dataset.gaid;
+(box._geBtns||[]).forEach(function(b){b.remove();});box._geBtns=[];
+if(!box.firstElementChild)return;
+var add=document.createElement('button');add.className='btn-xs g-add';add.textContent='＋ Añadir bloque';add.dataset.gaid=gaid;
+add.addEventListener('click',function(){if(!isAuthed()){openLogin();return;}var src=box.firstElementChild;if(!src)return;var n=src.cloneNode(true);n.removeAttribute('id');n.classList.add('g-added');n.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id');});n.querySelectorAll('[data-eid]').forEach(function(x){x.removeAttribute('data-eid');});n.querySelectorAll('.g-del').forEach(function(x){x.remove();});
+box.appendChild(n);geEid(n);n.querySelectorAll('*').forEach(function(x){if(x.matches&&GE_SEL.some(function(s){try{return x.matches(s);}catch(e){return false;}}))geEid(x);});
+geData.texts[n.dataset.eid]=n.innerHTML;geSerialize(gaid);syncEditUI();pobToast('Bloque añadido — tócalo para editarlo');});
+box.parentNode.insertBefore(add,box.nextSibling);box._geBtns.push(add);});}
+function geRestoreAdded(){geBoxes().forEach(function(box){var gaid=box.dataset.gaid;if(!gaid||!geData.added[gaid])return;geData.added[gaid].forEach(function(html){var tmp=document.createElement('div');tmp.innerHTML=html;var n=tmp.firstElementChild;if(n){n.classList.add('g-added');box.appendChild(n);}});});}
+function geDelInject(){$$('.g-del').forEach(function(b){b.remove();});if(!document.body.classList.contains('editing'))return;$$('.g-added').forEach(function(n){var b=document.createElement('button');b.className='g-del';b.textContent='✕';b.title='Eliminar bloque';b.addEventListener('click',function(ev){ev.stopPropagation();var box=n.parentNode,g=box?box.dataset.gaid:null;delete geData.texts[n.dataset.eid];n.querySelectorAll('[data-eid]').forEach(function(x){delete geData.texts[x.dataset.eid];});n.remove();if(g)geSerialize(g);pobToast('Bloque eliminado');});n.appendChild(b);});}
+function syncEditUI(){var au=isAuthed();document.body.classList.toggle('editing',au);
+var gb=$('#globalEditBtn');if(gb){gb.innerHTML=au?'🟢 Editando':'✏️ Editar';gb.classList.toggle('on',au);}
+var ab=$('#authBtn');if(ab){ab.textContent=au?'🟢 Editando · salir':'🔒 Acceso edición';ab.className='edit-on '+(au?'on':'off');}
+geEls().forEach(function(el){el.contentEditable=au?'true':'false';});
+geDelInject();
+var ln=$('#lockNote');if(ln)ln.style.display=au?'none':'flex';
+var eh=$('#edHint');if(eh)eh.textContent=au?'Mueve los deslizadores — se guarda solo en este navegador.':'Inicia sesión para editar.';
+renderPob();
+try{if(typeof renderLineas==='function')renderLineas();}catch(e){}
+try{if(typeof tabRepaint==='function')tabRepaint();}catch(e){}
+try{if(typeof geRefresh==='function')geRefresh();}catch(e){}}
+$('#globalEditBtn').addEventListener('click',function(){if(isAuthed()){try{sessionStorage.removeItem('cz_edit');}catch(e){}syncEditUI();pobToast('Sesión de edición cerrada');}else openLogin();});
+$('#authBtn').addEventListener('click',function(){setTimeout(syncEditUI,30);});
+$('#loginGo').addEventListener('click',function(){setTimeout(syncEditUI,30);});
+$('#editExit').addEventListener('click',function(){try{sessionStorage.removeItem('cz_edit');}catch(e){}syncEditUI();pobToast('Sesión de edición cerrada');});
+$('#editReset').addEventListener('click',function(){if(!confirm('¿Borrar TODOS los cambios del sitio (textos, imágenes y bloques añadidos)?'))return;try{localStorage.removeItem(GE_STORE);}catch(e){}location.reload();});
+geInitBoxes();geRestoreAdded();geApply();syncEditUI();
+
+/* ---- edición ampliada: tablas, líneas y DAFO municipal ---- */
+function geRefresh(){geEls().forEach(function(el){geEid(el);if(geData.texts[el.dataset.eid]!==undefined)el.innerHTML=geData.texts[el.dataset.eid];el.contentEditable=document.body.classList.contains('editing')?'true':'false';});geImgs().forEach(function(im){if(!im.dataset.imgkey)im.dataset.imgkey='img'+(geImgN++);var k=im.dataset.imgkey;if(geData.imgs[k])im.src=geData.imgs[k];});if(typeof geDelInject==='function')geDelInject();}
+function lineasSave(){try{localStorage.setItem('cz_lineas_v1',JSON.stringify(LINEAS));}catch(e){}}
+function lineasLoad(){try{var s=JSON.parse(localStorage.getItem('cz_lineas_v1')||'null');if(s&&s.length){LINEAS=s;renderLineas();}}catch(e){}}
+function dafoSave(){try{localStorage.setItem('cz_dafo_v1',JSON.stringify(DAFO));}catch(e){}}
+function dafoLoad(){try{var s=JSON.parse(localStorage.getItem('cz_dafo_v1')||'null');if(s){['D','A','F','O'].forEach(function(k){if(s[k])DAFO[k]=s[k];});renderDAFO('D');}}catch(e){}}
+function tabSave(){try{localStorage.setItem('cz_tablas_v1',JSON.stringify({metas:METAS,proy:PROY}));}catch(e){}}
+function tabRepaint(){['#q1','#q2'].forEach(function(s){var q=$(s);if(q)q.dispatchEvent(new Event('input',{bubbles:true}));});}
+function tabLoad(){try{var s=JSON.parse(localStorage.getItem('cz_tablas_v1')||'null');if(s){if(s.metas)METAS=s.metas;if(s.proy)PROY=s.proy;tabRepaint();}}catch(e){}}
+document.addEventListener('input',function(e){var t=e.target&&e.target.closest?e.target.closest('td[data-t]'):null;if(!t||!document.body.classList.contains('editing'))return;var arr=t.dataset.t==='m'?METAS:PROY;var row=arr[+t.dataset.i];if(row){row[+t.dataset.c]=t.innerText.replace(/\n+$/,'');tabSave();}});
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-delt],[data-cyc]'):null;if(!t||!isAuthed())return;
+if(t.dataset.delt){var p=t.dataset.delt.split(':'),arr=p[0]==='#tMetas'?METAS:PROY;arr.splice(+p[1],1);tabSave();tabRepaint();pobToast('Fila eliminada');}
+else if(t.dataset.cyc){var q=t.dataset.cyc.split(':'),r2=PROY[+q[1]];if(r2){if(r2[2]==='implementacion'){r2[2]='formulacion';r2[3]='En formulación';}else{r2[2]='implementacion';r2[3]='En implementación';}tabSave();tabRepaint();}}});
+$('#addMeta').addEventListener('click',function(){METAS.push(['Nueva línea','Corto (2026-2027)','Nueva meta — tócala para editar']);tabSave();tabRepaint();pobToast('Meta añadida — tócala para editar');});
+$('#addProy').addEventListener('click',function(){PROY.push(['Nuevo proyecto','Alimentos','implementacion','En implementación']);tabSave();tabRepaint();pobToast('Proyecto añadido — tócalo para editar');});
+$('#addLinea').addEventListener('click',function(){LINEAS.push({c:["#a7f3d0","#34d399"],t:"Nueva línea estratégica",o:"Describe aquí el objetivo general…",l:["Lineamiento 1"],m:[["Corto (2026-2027)","Meta pendiente"],["Mediano (2028-2029)","Meta pendiente"],["Largo (2030)","Meta pendiente"]],p:"Programas pendientes"});lineasSave();renderLineas();geRefresh();pobToast('Línea añadida — tócala para editar');});
+var mdafoK='D';
+$$('#dafoTabs .tab').forEach(function(b){b.addEventListener('click',function(){mdafoK=b.dataset.d;});});
+var _renderDAFO=renderDAFO;
+renderDAFO=function(k){mdafoK=k;_renderDAFO(k);
+$$('#dafoBody .dafo-item span').forEach(function(sp,i){if(!sp.dataset.eid)sp.dataset.eid='mdafo-'+k+'-'+i;});
+if(isAuthed()){$$('#dafoBody .dafo-item').forEach(function(it,i){var b=document.createElement('button');b.className='dafo-x';b.textContent='✕';b.title='Eliminar factor';b.addEventListener('click',function(ev){ev.stopPropagation();DAFO[k].splice(i,1);dafoSave();renderDAFO(k);pobToast('Factor eliminado');});it.appendChild(b);});}
+geRefresh();};
+$('#dafoAddGo').addEventListener('click',function(){var v=($('#dafoAddT').value||'').trim();if(!v)return;var k=$('#dafoAddK').value;DAFO[k].push(v);$('#dafoAddT').value='';dafoSave();renderDAFO(k);pobToast('Factor añadido a '+k);});
+lineasLoad();dafoLoad();tabLoad();
 
 /* galerías + lightbox */
 var LIVE=[["src/img/hero-humedal.jpg","💧 Humedal al atardecer — manglar eterno"],["src/img/flamencos.jpg","🦩 Flamencos en la laguna somera"],["src/img/cocodrilo.jpg","🐊 Cocodrilo cubano, joya endémica"],["src/img/playa-giron.jpg","🏖️ Playa Girón, Caribe y memoria"]];
